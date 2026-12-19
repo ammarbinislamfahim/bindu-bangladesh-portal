@@ -17,11 +17,15 @@
 :root { --face: 'Noto Sans Bengali', system-ui, sans-serif; --face-meta: 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
 .skip, .sr-only { display: none !important; }
 .plate-btn, .water-btn { text-decoration: none; }
+/* The importer asks for reduced motion, which hides these on the live page. */
+.plate-btn { display: inline-flex !important; }
 .dest-url span { display: block; white-space: nowrap; }
 @media (max-width: 699px) { .trace--wide { display: none; } }
 @media (min-width: 700px) { .trace--narrow { display: none; } }
 [data-rows] > :nth-child(n + 13) { display: none !important; }
 @media (max-width: 699px) { [data-rows] > :nth-child(n + 7) { display: none !important; } .more .wide { display: none; } }
+/* Row 1 has 1.6px to spare here and Figma sets it wider: give it 6 more. */
+@media (max-width: 699px) { [data-rows] > :first-child .row-dest { column-gap: 6px; } }
 @media (min-width: 700px) { .more .narrow { display: none; } }
 </style>
 </head>
