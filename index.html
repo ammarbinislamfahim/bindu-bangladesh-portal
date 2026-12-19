@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview — বিন্দু</title>
+<meta name="theme-color" content="#072B20">
+<link rel="icon" href="assets/gov-seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bindu.css">
+<style>
+  .idx { padding-block: clamp(32px, 4vw, 56px); }
+  .idx > p { max-width: 72ch; margin-top: 12px; color: var(--ink-2); }
+  .idx ul { margin-top: 28px; border-top: var(--r-skandha) solid var(--ink); }
+  .idx li { border-bottom: var(--r-nabhi) solid var(--line); }
+  .idx li a {
+    display: flex; flex-wrap: wrap; align-items: baseline;
+    justify-content: space-between; gap: 8px 24px;
+    padding: 16px 0; min-height: 48px;
+    border-radius: var(--radius-control);
+  }
+  .idx li a:hover { background: var(--accent-wash); }
+  .idx .nm { font-size: 21px; font-weight: 550; }
+  .idx .nt { font-size: 16px; color: var(--ink-3); }
+  .idx .tip { margin-top: 28px; font-size: 16px; color: var(--ink-3); max-width: 72ch; }
+  .idx code { font-family: var(--face-meta); background: var(--wash); padding: 1px 6px; }
+</style>
+</head>
+<body>
+
+<header class="field field--plain">
+  <div class="bar">
+    <div class="m">
+      <span class="bar-id">
+        <span class="seal" aria-hidden="true">
+          <img src="assets/gov-seal.svg" width="112" height="112" alt="">
+        </span>
+        <span class="bar-words">
+          <span class="bar-gov">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span class="bar-gov-en" lang="en">Government of the People's Republic of Bangladesh</span>
+        </span>
+      </span>
+      <div class="bar-acts">
+        <a class="act act--emg" href="tel:999">জরুরি <b>৯৯৯</b></a>
+      </div>
+    </div>
+  </div>
+  <div class="svc">
+    <div class="m">
+      <h1>বিন্দু — নকশার প্রাকদর্শন</h1>
+      <p class="svc-meta">
+        <span>মাঠ ও বিন্দুর পদ্ধতি</span>
+        <span lang="en">axe-core ০ · ৩২০–১৯২০px সব প্রস্থে পরীক্ষিত</span>
+        <span>হালনাগাদ ২০.১২.২০২৬</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="m idx">
+    <h2>এই নথিগুলো</h2>
+    <p lang="en">
+      The page is composed like the flag: a plain field with one lit object standing on it, and
+      nothing else competing. That object is the finder, and it straddles the edge between the
+      field and the register because that is what it does — it turns a question asked of the
+      state into rows of the register. All ২৭৪ rows are in the markup, so the filter only ever
+      hides. A design proposal by a competition entrant, for the a2i UI Design Challenge 2026. It is
+      not a government website.
+    </p>
+    <ul>
+      <li><a href="pages/home.html"><span class="nm">জাতীয় সেবা নিবন্ধন <span class="nt" lang="en">— home</span></span><span class="nt">artboards 1 &amp; 2 · the finder, the life-course, ২৭৪ rows, where they actually go</span></a></li>
+      <li><a href="pages/inner.html"><span class="nm">একটি সেবা <span class="nt" lang="en">— inner</span></span><span class="nt">artboards 3 &amp; 4 · one row of the register opened all the way up</span></a></li>
+      <li><a href="pages/styleguide.html"><span class="nm">নকশা পদ্ধতি <span class="nt" lang="en">— style guide</span></span><span class="nt">the colour reasoning, the six shadow slots, rule weights, type, the nine rules</span></a></li>
+    </ul>
+    <p class="tip" lang="en">
+      The mobile artboards are these same pages at a narrow viewport — open the DevTools device
+      toolbar (<code>Ctrl+Shift+M</code>) at 390 × 844. Everything on the pages is generated from
+      the National Portal's public service list, checked against it on 20 December 2026. The three
+      preparation facts on the service page are proposals and are labelled there.
+    </p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="m">
+    <p class="foot-end">
+      <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+      <span>নকশা প্রস্তাব — UI Design Challenge 2026</span>
+      <span>হালনাগাদ ২০.১২.২০২৬</span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

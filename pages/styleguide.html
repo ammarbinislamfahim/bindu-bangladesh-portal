@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>বিন্দু — নকশা পদ্ধতি</title>
+<meta name="description" content="বিন্দু — মাঠ ও বিন্দুর পদ্ধতি। রঙ, ছায়ার ছয় স্তর, রেখার ওজন, অক্ষর, গতি, আর নয়টি নিয়ম।">
+<meta name="theme-color" content="#072B20">
+<link rel="icon" href="../assets/gov-seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../bindu.css">
+<script src="../bindu.js" defer></script>
+<style>
+  /* Specimen-only helpers. The system itself is in bindu.css; nothing here
+     invents a colour, a radius or a shadow of its own. */
+  .spec { padding-top: clamp(40px, 5vw, 72px); }
+  .spec > .m > p { max-width: 74ch; margin-top: 12px; color: var(--ink-2); }
+  .spec > .m > p + p { margin-top: 12px; }
+
+  .board {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--sheet);
+    box-shadow: var(--lift);
+  }
+  .board + .board { margin-top: 16px; }
+  .board h3 { margin-bottom: 4px; }
+  .board > p { color: var(--ink-2); max-width: 70ch; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr)); gap: 16px; margin-top: 20px; }
+  .swatches .cap { display: block; height: 72px; border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px rgb(13 18 15 / .14), 0 2px 4px rgb(13 18 15 / .07); margin-bottom: 8px; }
+  .swatches .nm { display: block; font-size: 16px; font-weight: 550; }
+  .swatches .hx { display: block; font-size: 16px; color: var(--ink-3); }
+
+  .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr)); gap: 16px; margin-top: 20px; }
+  .slots li { font-size: 16px; color: var(--ink-2); }
+  .slots .box { display: block; height: 76px; border-radius: var(--radius); background: var(--sheet); margin-bottom: 8px; }
+  .s1 { box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 0 0 1px rgb(13 18 15 / .07); }
+  .s2 { box-shadow: inset 0 -8px 16px rgb(255 255 255 / .45), 0 0 0 1px rgb(13 18 15 / .07); }
+  .s3 { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 0 0 1px rgb(13 18 15 / .07); }
+  .s4 { box-shadow: 0 0 0 1px rgb(13 18 15 / .10); }
+  .s5 { box-shadow: 0 16px 32px -16px rgb(6 30 22 / .28), 0 0 0 1px rgb(13 18 15 / .07); }
+  .s6 { box-shadow: 0 2px 4px rgb(13 18 15 / .05), 0 0 0 1px rgb(13 18 15 / .07); }
+  .sall { box-shadow: var(--lift); }
+  .swell { box-shadow: var(--well); background: #F2F4EF linear-gradient(180deg, #EDEFEA, #F8FAF6); }
+
+  .ruleset { margin-top: 20px; }
+  .ruleset li { padding-bottom: 20px; }
+  .ruleset .bar { display: block; background: var(--ink); }
+  .ruleset .bar--flag { background: var(--flag-green); }
+  .ruleset .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 8px; font-size: 16px; }
+  .ruleset .cap span { color: var(--ink-2); }
+
+  .scale { margin-top: 20px; }
+  .scale li { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: var(--r-nabhi) solid var(--line); }
+  .scale li:last-child { border-bottom: 0; }
+  .scale .px { white-space: nowrap; font-size: 16px; color: var(--ink-3); }
+
+  .src { margin-top: 20px; }
+  .src > div { padding: 16px 0; border-bottom: var(--r-nabhi) solid var(--line); }
+  .src > div:last-child { border-bottom: 0; }
+  .src dt { font-weight: 550; }
+  .src dd { margin-top: 4px; font-size: 16px; color: var(--ink-2); line-height: 1.55; word-break: break-word; }
+
+  .law { margin-top: 20px; }
+  .law li { display: flex; gap: 16px; padding: 16px 0; border-bottom: var(--r-nabhi) solid var(--line); }
+  .law li:last-child { border-bottom: 0; }
+  /* Bengali numerals: text face, tabular figures — never the Latin mono. */
+  .law .no { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+
+  .parts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+  .onfield {
+    margin-top: 20px; padding: 24px; border-radius: var(--radius);
+    background: var(--field-lit); color: var(--on-field);
+  }
+  /* wide: prose runs in two columns, lists in two, the boards three across */
+  @media (min-width: 1600px) {
+    .spec[aria-labelledby="idea-h"] > .m, .spec[aria-labelledby="beh-h"] > .m, .spec[aria-labelledby="credit-h"] > .m { columns: 2; column-gap: clamp(48px, 4vw, 112px); }
+    .spec > .m > h2, .spec > .m > .hang { column-span: all; }
+    .spec[aria-labelledby="beh-h"] h3 { break-after: avoid; }
+    .src > div { break-inside: avoid; }
+    .law { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(48px, 4vw, 112px); }
+    .slots { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  .onfield p { color: var(--on-field-2); font-size: 16px; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">মূল বিষয়বস্তুতে যান</a>
+
+<header class="field field--plain">
+  <div class="bar">
+    <div class="m">
+      <a class="bar-id" href="home.html">
+        <span class="seal" aria-hidden="true">
+          <img src="../assets/gov-seal.svg" width="112" height="112" alt="">
+        </span>
+        <span class="bar-words">
+          <span class="bar-gov">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span class="bar-gov-en" lang="en">Government of the People's Republic of Bangladesh</span>
+        </span>
+      </a>
+      <div class="bar-acts">
+        <a class="act" href="home.html">নিবন্ধনে ফিরুন</a>
+        <a class="act act--emg" href="tel:999">জরুরি <b>৯৯৯</b></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="m crumb" aria-label="পথ">
+    <a href="home.html">জাতীয় সেবা নিবন্ধন</a> › নকশা পদ্ধতি
+  </nav>
+
+  <div class="svc">
+    <div class="m">
+      <h1>বিন্দু — মাঠ ও বিন্দুর পদ্ধতি</h1>
+      <p class="svc-meta">
+        <span>একটি মাঠ</span>
+        <span>একটি আলোকিত বিন্দু</span>
+        <span>একটি অ্যাকসেন্ট</span>
+        <span>হালনাগাদ ২০.১২.২০২৬</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="spec" aria-labelledby="idea-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="idea-h">একটি ধারণা</h2></div>
+      <p>
+        পতাকার গড়নটাই এই পাতার গড়ন — পতাকার ছবি নয়। একটি সাদামাটা মাঠ, তার উপর একটিমাত্র বস্তু,
+        আর আশেপাশে কিছুই তার সঙ্গে প্রতিযোগিতা করে না। বস্তুটি হলো খোঁজার ঘর, আর সেটি মাঠ ও
+        নিবন্ধনের ঠিক সীমানায় দাঁড়িয়ে থাকে — কারণ কাজটাও তাই: রাষ্ট্রকে করা একটি প্রশ্নকে সে
+        নিবন্ধনের সারিতে অনুবাদ করে।
+      </p>
+      <p>
+        বাংলা লিপি রেখার উপর বসে না, রেখা থেকে ঝোলে — মাত্রা। তাই প্রতিটি অংশের শিরোনামও পুরো
+        মাপজুড়ে টানা একটি রেখা থেকেই ঝোলে। রেখা কাঠামো দেয়; আলো দেয় একটিমাত্র তল।
+      </p>
+      <p lang="en">
+        The composition is the flag, not a picture of it: a plain field with one object standing
+        on it. That object is the finder, and it straddles the edge between the field and the
+        register because that is exactly what it does. Bengali hangs from the মাত্রা rather than
+        standing on a baseline, so every section heading hangs from a rule run the full measure.
+      </p>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="col-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="col-h">রঙ, আর কেন সহজ পথটি নেওয়া হয়নি</h2></div>
+      <p>
+        বাংলাদেশের সরকারি সাইট মানেই পাতাজুড়ে পতাকার বোতল-সবুজ — এই নকশা উল্টোটা করে। সবুজ
+        বড় এলাকা থেকে সরে গিয়ে অ্যাকসেন্টে ফিরে আসে, আর মাঠ নেমে যায় নথির ঘনত্বে।
+      </p>
+
+      <div class="board">
+        <h3>মাঠ</h3>
+        <p>
+          জাতীয় সবুজ, নথির ঘনত্বে। এর উপর কাগজ-রঙের লেখা মাপে <b>১২.৮ : ১</b> — মাঝারি
+          বোতল-সবুজে যা দাঁড়াত <b>৫.৫ : ১</b>। যে পাতার যুক্তিটাই প্রবেশগম্যতা, সেখানে এটি
+          রুচির প্রশ্ন নয়।
+        </p>
+        <ul class="swatches">
+          <li><span class="cap" style="background:#072B20"></span><span class="nm">মাঠ</span><span class="hx">#072B20</span></li>
+          <li><span class="cap" style="background:#0E4130"></span><span class="nm">মাঠের আলো</span><span class="hx">#0E4130</span></li>
+          <li><span class="cap" style="background:#04170F"></span><span class="nm">মাঠের ছায়া</span><span class="hx">#04170F</span></li>
+          <li><span class="cap" style="background:#006A4E"></span><span class="nm">পতাকার সবুজ</span><span class="hx">#006A4E</span></li>
+        </ul>
+        <p style="margin-top:16px">
+          পতাকার নিজের <b lang="en">#006A4E</b> গোটা নকশায় ঠিক এক জায়গায় — প্রতিটি পাতার
+          একদম উপরের ১০ পিক্সেল ঊর্ধ্বরেখায়। রাষ্ট্রের নিজের রেখা, রাষ্ট্রের নিজের সবুজে,
+          আর কোথাও নয়।
+        </p>
+      </div>
+
+      <div class="board">
+        <h3>অ্যাকসেন্ট — দুই জমিনের জন্য দুই মান</h3>
+        <p>
+          একই সবুজ, দুই উজ্জ্বলতায়: কাগজে গাঢ়, মাঠে হালকা। আর খরচ হয় কেবল সেইসব জিনিসে যা
+          সত্যিই সক্রিয় — প্রধান বোতাম, নির্বাচিত ছাঁকনি, যে নম্বরে ফোন করা যায়। নিবন্ধনের
+          <span class="ok">সরকারি</span> চিহ্নটি ইচ্ছে করেই সবুজ নয়: ১৭৮টি সবুজ ব্যাজ
+          সাধারণ ঘটনার পেছনে অ্যাকসেন্ট খরচ করে ফেলে, আর ব্যতিক্রমের জন্য কিছু রাখে না।
+        </p>
+        <ul class="swatches">
+          <li><span class="cap" style="background:#00634A"></span><span class="nm">অ্যাকসেন্ট — কাগজে</span><span class="hx">#00634A</span></li>
+          <li><span class="cap" style="background:#3FCF97"></span><span class="nm">অ্যাকসেন্ট — মাঠে</span><span class="hx">#3FCF97</span></li>
+          <li><span class="cap" style="background:#A5121D"></span><span class="nm">লাল — বহিঃস্থ</span><span class="hx">#A5121D</span></li>
+          <li><span class="cap" style="background:#7A4A00"></span><span class="nm">অ্যাম্বার — অনিরাপদ</span><span class="hx">#7A4A00</span></li>
+        </ul>
+        <div class="parts">
+          <span class="ok">সরকারি</span>
+          <span class="warn">বহিঃস্থ</span>
+          <span class="caution">অনিরাপদ</span>
+        </div>
+      </div>
+
+      <div class="board">
+        <h3>কাগজ ও কালি</h3>
+        <p>
+          জমিন কখনো বিশুদ্ধ সাদা নয়, কালি কখনো বিশুদ্ধ কালো নয়। কাগজ উষ্ণ নয়, শীতল —
+          উষ্ণ ক্রিম ছবিতে সুন্দর, কিন্তু সস্তা এলসিডি পর্দায় হলদে-সবুজ হয়ে যায়, আর এই
+          বাতায়নের বেশিরভাগ নাগরিক সেই পর্দাতেই পড়েন। ধূসরগুলো আলাদা রঙ নয়, কালিরই
+          স্বচ্ছতার ধাপ: ৫% কূপ · ৭% পথ · ৮% বিভাজক · ১২% চুলরেখা · ১৪% চিহ্ন — তাই একই ধাপ
+          কাগজে, পাতায় ও মাঠে কাজ করে।
+        </p>
+        <ul class="swatches">
+          <li><span class="cap" style="background:#F1F2EE"></span><span class="nm">কাগজ</span><span class="hx">#F1F2EE</span></li>
+          <li><span class="cap" style="background:#E5E7E1"></span><span class="nm">খোদাই করা কাগজ</span><span class="hx">#E5E7E1</span></li>
+          <li><span class="cap" style="background:linear-gradient(180deg,#FCFDFB,#F3F5F1)"></span><span class="nm">পাতা</span><span class="hx">#FCFDFB → #F3F5F1</span></li>
+          <li><span class="cap" style="background:#0D120F"></span><span class="nm">কালি</span><span class="hx">#0D120F</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="slot-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="slot-h">উপাদান — ছয়টি স্তর</h2></div>
+      <p>
+        প্রতিটি তলের ছায়া একই ছয় স্তরে গড়া; কেবল রঙ বদলায়। পঞ্চম স্তরের বিস্তার ঋণাত্মক,
+        তাই তলটি <b>আলোকিত</b> মনে হয়, <b>ফেলে রাখা</b> নয় — আর ষষ্ঠ স্তরটি প্রায় অদৃশ্য,
+        সেটিই তলটিকে পাতায় বসিয়ে রাখে। একটিমাত্র <b lang="en">box-shadow</b> কখনো নয়।
+      </p>
+      <ul class="slots">
+        <li><span class="box s1"></span>০১ · উপরের আলোকরেখা</li>
+        <li><span class="box s2"></span>০২ · নিচের প্রতিফলন</li>
+        <li><span class="box s3"></span>০৩ · ভেতরের চুলরেখা</li>
+        <li><span class="box s4"></span>০৪ · বাইরের চুলরেখা</li>
+        <li><span class="box s5"></span>০৫ · দীপ্তি, ঋণাত্মক বিস্তার</li>
+        <li><span class="box s6"></span>০৬ · স্পর্শছায়া</li>
+        <li><span class="box sall"></span>সব ছয়টি একসাথে — পাতা</li>
+        <li><span class="box swell"></span>খোদাই — ইনপুট ও নিষ্ক্রিয় অংশ</li>
+      </ul>
+      <div class="onfield">
+        <h3>আর মাঠের উপরে</h3>
+        <p>
+          বিন্দুটির ছায়া আরও গভীর, স্পর্শছায়া আরও ঘন — গোটা নকশায় ওজন আছে এমন বস্তু
+          একটিই, আর সেটিই এই পাতার একমাত্র উজ্জ্বল জিনিস।
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="rule-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="rule-h">রেখার ওজন</h2></div>
+      <p>
+        ওজনগুলোর নাম ভারতীয় লিপির প্রচলিত উল্লম্ব-মাপ পদ্ধতি থেকে (গোখলে, ১৯৮৩) — যেটি
+        ল্যাটিনের স্থির অনুপাত নয়, বরং সম্পর্কের একটি নমনীয় কাঠামো।
+      </p>
+      <ul class="ruleset">
+        <li>
+          <span class="bar bar--flag" style="height:10px"></span>
+          <span class="cap"><b>ঊর্ধ্বরেখা</b> <span>১০ পিক্সেল, পতাকার সবুজে — পাতার একদম উপরে, রাষ্ট্রের নিজের রেখা</span></span>
+        </li>
+        <li>
+          <span class="bar" style="height:10px"></span>
+          <span class="cap"><b>ঊর্ধ্বরেখা — কালিতে</b> <span>১০ পিক্সেল — পাতার প্রধান বিভাজন</span></span>
+        </li>
+        <li>
+          <span class="bar" style="height:3px"></span>
+          <span class="cap"><b>মাত্রা</b> <span>৩ পিক্সেল — যে রেখা থেকে একটি অংশ ঝোলে</span></span>
+        </li>
+        <li>
+          <span class="bar" style="height:2px"></span>
+          <span class="cap"><b>স্কন্ধরেখা</b> <span>২ পিক্সেল — সারির একটি দল</span></span>
+        </li>
+        <li>
+          <span class="bar" style="height:1px"></span>
+          <span class="cap"><b>নাভিরেখা</b> <span>১ পিক্সেল — এক সারি থেকে পরের সারি</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="type-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="type-h">অক্ষর</h2></div>
+      <p>
+        বাংলা এখানে বিকল্প নয়, মূল মুখ; ল্যাটিন একই পরিবারে চলে যাতে দুই লিপির মাত্রার ওজন এক
+        থাকে। <b>বাংলা লেখায় কোথাও অক্ষর-ব্যবধান নেই</b> — ধনাত্মক বা ঋণাত্মক, কোনোটিই নয়।
+        আকার বাড়লে ল্যাটিন আঁট হয়, বাংলা হয় না: তাতে ই-কার ও ো-কার দণ্ডের গায়ে ঠেকে যায় এবং
+        মাত্রা ভেঙে যায়। স্থিরপিচ কেবল সেখানেই, যেখানে পুরোটা সংখ্যা বা ল্যাটিন — ক্রম,
+        গন্তব্য ঠিকানা, রঙের কোড। বাংলা শব্দসহ কোনো লেখায় স্থিরপিচ নয়, কারণ শব্দের ফাঁকও তখন
+        ওই মুখ থেকে আসে এবং মাত্রা টুকরো হয়ে যায়।
+      </p>
+      <ul class="scale">
+        <li><span style="font-size:58px;font-weight:600;line-height:1.16">আপনার কাজটি লিখুন</span><span class="px">৫৮ / ৬০০</span></li>
+        <li><span style="font-size:36px;font-weight:600">নিবন্ধন</span><span class="px">৩৬ / ৬০০</span></li>
+        <li><span style="font-size:21px;font-weight:550">পরিবেশগত ছাড়পত্র অটোমেশন</span><span class="px">২১ / ৫৫০</span></li>
+        <li><span style="font-size:17px">এক সারির মূল পাঠ, সতেরো পিক্সেলে</span><span class="px">১৭ / ৪০০</span></li>
+        <li><span style="font-size:16px;color:var(--ink-2)">সহায়ক তথ্য — এর নিচে কোনো লেখা নেই</span><span class="px">১৬ / ৪০০</span></li>
+        <li><span style="font-size:52px;font-weight:300;line-height:1">২৭৪</span><span class="px">৫২ / ৩০০ — মাপা সংখ্যা</span></li>
+        <li><span class="host" style="font-size:16px">২৩৪ · dip.gov.bd</span><span class="px">১৬ / স্থিরপিচ</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="beh-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="beh-h">আচরণ ও গতি</h2></div>
+      <p>
+        নিবন্ধনের ২৭৪টি সারিই সবসময় পাতার ভেতরে থাকে; ছাঁকনি কেবল লুকায়, কখনো আনে না।
+        তাই জাভাস্ক্রিপ্ট বন্ধ থাকলে পাতাটি সম্পূর্ণ নিবন্ধন, আর কোনো মৃত বোতামও থাকে না।
+        এক সময়ে একটিই ছাঁকনি সক্রিয় — কৃষি চেপে তারপর শিক্ষা চাপলে নাগরিক শিক্ষাই বোঝাতে চান,
+        দুটোর কোনোটিই নয়।
+      </p>
+      <p>
+        গতি কেবল <b lang="en">transform</b>, <b lang="en">translate</b> ও <b lang="en">opacity</b> —
+        কোনো বিন্যাস-ধর্ম কখনো নয়। পাতা আসে ১৬ পিক্সেল নিচ থেকে, ০.৪২ সেকেন্ডে; দলের
+        <i>i</i>-তম সদস্য শুরু করে ৪৫ মিলিসেকেন্ড × <i>i</i> পরে, সাথে বীজ-নির্ধারিত সামান্য
+        এলোমেলো দেরি — এই এলোমেলোটুকু না থাকলে দলটি যন্ত্রের মতো আসে। পুরো দল ০.৮৫ সেকেন্ডের
+        ভেতর এসে পৌঁছায়: আধা-স্বচ্ছ অবস্থায় আটকে থাকা কার্ড আসছে বলে পড়া যায় না, নিষ্ক্রিয় বলে
+        পড়া যায়।
+      </p>
+      <p>
+        আগমন চলে <b lang="en">translate</b> ধর্মে, আর হোভারের উত্থান চলে
+        <b lang="en">transform</b> ধর্মে — দুটি আলাদা ধর্ম, তাই একটি আরেকটিকে বাতিল করতে পারে না।
+        একই ধর্মে থাকার সময় <b lang="en">[data-reveal].is-in</b>-এর
+        <b lang="en">transform: none</b> নির্দিষ্টতায় জিতে যেত, আর জীবনের ধাপের কার্ডগুলো
+        নীরবে কখনো উঠত না।
+      </p>
+      <h3>একটিই ভঙ্গি, সব কার্ডের জন্য</h3>
+      <p>
+        এই নকশার প্রতিটি কার্ড একই বস্তু, তাই একই উত্তর দেয়: স্থির অবস্থায় <b lang="en">--lift</b>,
+        হোভারে <b>৩ পিক্সেল</b> উত্থান আর গভীরতর <b lang="en">--lift-high</b> স্তরটি জ্বলে ওঠা,
+        <b>ফোকাসে ঠিক একই</b> — কারণ কি-বোর্ডের নাগরিকও নির্দেশ করছেন — আর চাপে তলে ফিরে গিয়ে
+        <b lang="en">.985</b> মাপ। দূরত্বটি একটি টোকেন, প্রতিটি দলের নিজস্ব সংখ্যা নয়।
+      </p>
+      <p>
+        <b>উচ্চতার মানে একটিই: এটি চাপা যায়।</b> যে কার্ড পড়ার জন্য — চিহ্নের ব্যাখ্যা, সেবার তথ্য,
+        লেখচিত্র — সেগুলো <b lang="en">--flat</b> নেয়, কাগজের উপর সমতল। যে কার্ড হোভারে ওঠে
+        অথচ কিছুই করে না, সেটি না-নড়া কার্ডের চেয়ে বড় মিথ্যা। আর ২৭৪ সারির তালিকা কার্ড নয়:
+        সারি কেবল অ্যাকসেন্ট-ধোয়া নেয়, নয়তো তালিকাটি ঢেউ খেলে।
+      </p>
+      <h3>হিরোর বিন্দুমাঠ, আর ২.২.২</h3>
+      <p>
+        হিরোর ২৭৪টি বিন্দু বাংলাদেশের মানচিত্রের আকারে সাজানো, সেবাপ্রতি একটি। দেশের আসল নদীপথ ধরে জল ঢোকে,
+        আর জল যেখানে পৌঁছায় সেখানকার বিন্দু ভেসে ওঠে। তারা একবারই আসে,
+        <b>২.৫ সেকেন্ডের</b> মধ্যে, তারপর স্থির — নাগরিক না লিখলে আর নড়ে না। পেছনের জলতল কিন্তু
+        নড়তেই থাকে, তাই <b lang="en">WCAG 2.2.2</b> অনুযায়ী তার পাশে <b>পটভূমি থামান</b> বোতাম আছে,
+        আর পছন্দটি মনে রাখা হয়।
+        <b lang="en">scripts/check-motion.mjs</b> প্রমাণ করে যে বিন্দুগুলো শেষ অবস্থায় পৌঁছায়
+        এবং বোতামটি সত্যিই জলতল থামায়।
+      </p>
+      <p>
+        কম গতি চাইলে মাঠটি থিতু হওয়ার বদলে সরাসরি শেষ অবস্থায় আঁকা হয়, লেখচিত্রের দণ্ড বাড়ার
+        বদলে নিজের মাপেই থাকে, আর দলগুলো ওড়ার বদলে একসাথে মিলিয়ে আসে — একই মুহূর্তে একই জিনিস,
+        কেবল ওড়া ছাড়া। পর্দা কখনো খালি থেকে শেষ হয় না।
+      </p>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="credit-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="credit-h">ছবি ও ভিডিওর উৎস</h2></div>
+      <p>
+        হোমপেজের “যে দেশের জন্য এই নিবন্ধন” অংশের প্রতিটি প্লেট বাস্তব জায়গার বাস্তব ফুটেজ,
+        মুক্ত লাইসেন্সে। <b>কোনোটি কৃত্রিমভাবে তৈরি নয়।</b> যে নথির গোটা যুক্তিই হলো প্রতিটি
+        সংখ্যা আর প্রতিটি গন্তব্য যাচাই করা যায়, সে নথি একটি বানানো সেতু ছাপাতে পারে না —
+        তাই ছবি আর তথ্য একই নিয়মে বাঁধা।
+      </p>
+      <p>
+        লাইসেন্স দুটি শর্ত দেয়: আলোকচিত্রীর নাম ও লাইসেন্সের নাম, আর উৎসের ঠিকানা। প্রথম দুটি
+        প্রতিটি প্লেটের ক্যাপশনেই আছে, তাই রপ্তানি করা পিডিএফেও থেকে যায়; ঠিকানাগুলো নিচে।
+      </p>
+      <dl class="src">
+        <div><dt>পদ্মা সেতু</dt><dd>Romance Post BD · YouTube · CC BY · <a class="lk" href="https://youtu.be/VMiP4EFIYBo" lang="en">youtu.be/VMiP4EFIYBo</a></dd></div>
+        <div><dt>সাজেক ভ্যালি</dt><dd>Nishaan Ahmed · YouTube · CC BY · <a class="lk" href="https://youtu.be/WF9HC8SSjZc" lang="en">youtu.be/WF9HC8SSjZc</a></dd></div>
+        <div><dt>কক্সবাজার সৈকত</dt><dd>Hakaluki · YouTube · CC BY · <a class="lk" href="https://youtu.be/QrikC6L2Jjs" lang="en">youtu.be/QrikC6L2Jjs</a></dd></div>
+        <div><dt>ঢাকা মেট্রোরেল</dt><dd>S. M. M. Musabbir Uddin · Wikimedia Commons · CC BY 4.0 · <a class="lk" href="https://commons.wikimedia.org/wiki/File:Dhaka_Metro_Rail_Track.jpg" lang="en">File:Dhaka Metro Rail Track.jpg</a></dd></div>
+        <div><dt>সুন্দরবন</dt><dd>MD Sajjad Hossain · Wikimedia Commons · CC0 · <a class="lk" href="https://commons.wikimedia.org/wiki/File:Beauty_of_Sundarban_Mangrove.jpg" lang="en">File:Beauty of Sundarban Mangrove.jpg</a></dd></div>
+        <div><dt>চা-বাগান</dt><dd>Bikash Chakroborty · Wikimedia Commons · CC BY-SA 4.0 · <a class="lk" href="https://commons.wikimedia.org/wiki/File:A_Nice_scenery_My_Bangladesh_02.jpg" lang="en">File:A Nice scenery My Bangladesh 02.jpg</a></dd></div>
+        <div><dt>রাতারগুল জলাবন</dt><dd>Mehdad Hossain · Wikimedia Commons · CC BY-SA 4.0 · <a class="lk" href="https://commons.wikimedia.org/wiki/File:A_Peaceful_Forest.jpg" lang="en">File:A Peaceful Forest.jpg</a></dd></div>
+      </dl>
+      <p>
+        ফুটেজে করা হয়েছে কেবল এইটুকু: মাঝ থেকে ১৬ঃ৯-এ কাটা, ১৬০০ পিক্সেল চওড়ায় নামানো,
+        ৮–৯ সেকেন্ডে ছাঁটা, আর নিজের প্রথম সেকেন্ডে মিশিয়ে দেওয়া যাতে লুপে জোড়া দেখা না যায়।
+        কোনো ক্লিপে শব্দের ট্র্যাক নেই — সেটি আকারের জন্য নয়: সরকারি হোমপেজে যে ভিডিও শব্দ করতে
+        পারে, সেটি চালু হওয়ামাত্রই <b lang="en">WCAG 1.4.2</b>-এর সমস্যা, আর নিশ্চিত সমাধান হলো
+        ফাইলে শব্দ না থাকা। প্রতিটি EXIF মুছে ফেলা হয়েছে, কারণ ৬০০০ পিক্সেলের মূল ছবিতে জিপিএস
+        স্থানাঙ্ক আর ক্যামেরার সিরিয়াল থাকতে পারে।
+      </p>
+      <p>
+        <b>যে দুটি ক্লিপ বাদ দেওয়া হয়েছে:</b> প্রথম দফায় উইকিমিডিয়ায় পাওয়া কর্ণফুলী টানেল আর
+        কক্সবাজারের ক্লিপ দুটি ব্যবহার করা হয়েছিল। লাইসেন্স দুটোরই ঠিক, কিন্তু ফুটেজ দুটোই ভুল:
+        টানেলেরটি চলন্ত গাড়ির ভেতর থেকে হাতে ধরা ফোনে তোলা, ফ্রেমের বড় অংশজুড়ে গাড়ির দরজার
+        খুঁটি; কক্সবাজারেরটি মেঘলা দিনে চোখ-সমান উচ্চতা থেকে তোলা ভিড়, সামনে অসংখ্য চেনা যায়
+        এমন মুখ। সরকারি পাতায় শখের ফুটেজ শখেরই দেখায়, লাইসেন্স যত নির্ভুলই হোক — আর যাঁরা
+        সম্মতি দেননি, তাঁদের মুখ সরকারি হোমপেজে ছাপানো আলাদা সমস্যা। দুটোর বদলে এসেছে ইউটিউবের
+        ক্রিয়েটিভ কমন্স সংগ্রহ থেকে ৪কে ড্রোন চিত্রগ্রহণ। <b>কর্ণফুলী টানেলের কোনো প্লেট নেই</b> —
+        গ্রহণযোগ্য মুক্ত ফুটেজ নেই, আর বাস্তব প্রকল্পের দুর্বল ছবি না-দেখানোর চেয়েও খারাপ।
+      </p>
+      <p>
+        <b>যা ইচ্ছে করেই বাদ:</b> উইকিমিডিয়ায় তথ্য অধিদপ্তরের ফাইলগুলো পাবলিক ডোমেইন, কিন্তু এই
+        প্রকল্পগুলোর প্রায় সবই রাজনৈতিক সংবাদ-আলোকচিত্র। একটিও ব্যবহার করা হয়নি। এই পটে আছে
+        কাজ আর জায়গা — যাঁরা ফিতা কেটেছেন তাঁরা নন।
+      </p>
+    </div>
+  </section>
+
+  <section class="spec" aria-labelledby="law-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh"><h2 id="law-h">পদ্ধতির নিয়ম</h2></div>
+      <ul class="law">
+        <li><span class="no">০১</span><span>একটি মাঠ, একটি আলোকিত বিন্দু। পর্দার প্রথম ভাগে আর কোনো তলে আলো বা উপাদান নেই, তাই চোখ সেখানেই পড়ে যেখানে নাগরিকের কাজ।</span></li>
+        <li><span class="no">০২</span><span>লেখা রেখার <b>নিচে</b> ঝোলে, উপরে বসে না। শিরোনামের রেখা আর অংশের রেখা একই রেখা।</span></li>
+        <li><span class="no">০৩</span><span>প্রতিটি তল ছয় স্তরের ছায়ায় গড়া; একটিমাত্র <b lang="en">box-shadow</b> কখনো নয়। জমিন কখনো বিশুদ্ধ সাদা বা কালো নয়।</span></li>
+        <li><span class="no">০৪</span><span>অ্যাকসেন্ট একটিই, দুই জমিনের জন্য দুই মানে, আর কেবল যা সত্যিই সক্রিয় তার উপর। ধূসর আলাদা রঙ নয়, কালিরই স্বচ্ছতার ধাপ।</span></li>
+        <li><span class="no">০৫</span><span>বাংলা লেখায় কখনো অক্ষর-ব্যবধান নয়, আর বাংলা শব্দসহ কোনো লেখায় স্থিরপিচ নয়।</span></li>
+        <li><span class="no">০৬</span><span>যে তথ্য উৎসে নেই, তা নথিতে লেখা হয় না। প্রস্তাবিত তথ্য যেখানে আছে, ঠিক সেখানেই প্রস্তাব বলে লেখা থাকে।</span></li>
+        <li><span class="no">০৭</span><span>নিবন্ধন সবসময় পাতার ভেতরে; স্ক্রিপ্ট কেবল ছাঁকে। স্ক্রিপ্ট ছাড়া কোনো মৃত বোতাম থাকে না।</span></li>
+        <li><span class="no">০৮</span><span>উচ্চতার মানে একটিই — এটি চাপা যায়। প্রতিটি কার্ড একই ভঙ্গিতে উত্তর দেয়, হোভারে ও ফোকাসে অভিন্ন; যে কার্ড পড়ার জন্য তা সমতল থাকে।</span></li>
+        <li><span class="no">০৯</span><span>হিরোর বিন্দুমাঠ একবারই নড়ে — ২.৫ সেকেন্ডের মধ্যে থিতু হয়ে থামে। দেশের পটে একটিমাত্র প্লেট চলে, আর তার পাশে কথাসহ থামানোর বোতাম; বাকি দুটি প্লেট নাগরিক না চাইলে স্থির ছবিই থাকে।</span></li>
+        <li><span class="no">১০</span><span>প্রতিটি ছবি ও ভিডিও বাস্তব জায়গার বাস্তব ফুটেজ, মুক্ত লাইসেন্সে, আর কৃতিত্ব ক্যাপশনেই লেখা। কোনো ছবি তৈরি করা নয় — যে নথির যুক্তিই যাচাইযোগ্যতা, সে নথি বানানো সেতু ছাপাতে পারে না।</span></li>
+        <li><span class="no">১১</span><span>কোনো লেখা ১৬ পিক্সেলের ছোট নয়; কোনো লাইন-হাইট ১.৪৫-এর কম নয়; প্রতিটি লক্ষ্য অন্তত ৪৪ পিক্সেল; <b lang="en">axe-core</b> ত্রুটি শূন্য — স্থির, হোভার ও ফোকাস, তিন অবস্থাতেই।</span></li>
+        <li><span class="no">১২</span><span>রাষ্ট্রের প্রতীক কখনো নতুন করে আঁকা হয় না। সিলমোহর ও পতাকা দুটোই আসল সরকারি ফাইল।</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="m">
+    <p class="foot-end">
+      <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+      <span>বিন্দু — মাঠ ও বিন্দুর পদ্ধতি</span>
+      <span><a class="lk" href="home.html">নিবন্ধনে ফিরুন</a></span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

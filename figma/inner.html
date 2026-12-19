@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>অনলাইনে পাসপোর্টের আবেদন — জাতীয় সেবা নিবন্ধন</title>
+<meta name="description" content="নিবন্ধনের একটি সারি, পুরোটা খোলা: দায়িত্বপ্রাপ্ত দপ্তর, যা লাগবে, আর লিঙ্কটি কোন ঠিকানায় নিয়ে যাচ্ছে।">
+<meta name="theme-color" content="#006A4E">
+<link rel="icon" href="../assets/gov-seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../bindu.css">
+<style>
+/* Import copy, see scripts/make-dist.mjs. The face gets its real name, which
+   Figma has; 'Bangla' is only a local alias in bindu.css. */
+@font-face { font-family: 'Noto Sans Bengali'; src: url('../fonts/bengali-var.woff2') format('woff2-variations'); font-weight: 100 900; unicode-range: U+0980-09FF, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Bengali'; src: url('../fonts/bengali-latin-var.woff2') format('woff2-variations'); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2070-209F, U+20A0-20CF; }
+:root { --face: 'Noto Sans Bengali', system-ui, sans-serif; --face-meta: 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; }
+.skip, .sr-only { display: none !important; }
+[data-rows] > :nth-child(n + 13) { display: none !important; }
+@media (max-width: 699px) { [data-rows] > :nth-child(n + 7) { display: none !important; } .more .wide { display: none; } }
+@media (min-width: 700px) { .more .narrow { display: none; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">মূল বিষয়বস্তুতে যান</a>
+
+<!-- ================================================================ FIELD
+     The inner page is one row of the register opened all the way up,
+     because the thing a citizen is missing is never the list — it is what
+     this one row actually asks of them before they start.
+
+     Same field, same seal, same one lit object. On the home page that
+     object is the finder; here it is the destination panel, because
+     "where does this actually take me" is the question this page exists to
+     answer.
+     ===================================================================== -->
+<header class="field">
+
+  <div class="bar">
+    <div class="m">
+      <a class="bar-id" href="home.html">
+        <span class="seal" aria-hidden="true">
+          <img src="../assets/gov-seal.svg" width="112" height="112" alt="">
+        </span>
+        <span class="bar-words">
+          <span class="bar-gov">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+          <span class="bar-gov-en" lang="en">Government of the People's Republic of Bangladesh</span>
+        </span>
+      </a>
+      <div class="bar-acts">
+        <button class="act" type="button" aria-pressed="true">বাংলা</button>
+        <a class="act" href="#main" lang="en">English</a>
+        <button class="act" type="button" aria-pressed="false">বড় লেখা</button>
+        <a class="act act--emg" href="tel:999">জরুরি <b>৯৯৯</b></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ident">
+    <div class="m">
+      <img src="../assets/national-flag.svg" width="80" height="48" alt="" aria-hidden="true">
+      <p>এটি বাংলাদেশ জাতীয় তথ্য বাতায়নের একটি <b>নকশা প্রস্তাব</b>, চালু সরকারি সাইট নয়। নিচের গন্তব্য ঠিকানাটি নিবন্ধনেই যাচাই করা।</p>
+    </div>
+  </div>
+
+  <nav class="m crumb" aria-label="পথ">
+    <a href="home.html">জাতীয় সেবা নিবন্ধন</a> › <a href="home.html#register">পাসপোর্ট, ভিসা ও ইমিগ্রেশন</a> › এই সেবা
+  </nav>
+
+  <div class="m">
+  <div class="svc-split" data-trace>
+  <div class="svc">
+    <div>
+      <h1>অনলাইনে পাসপোর্টের আবেদন</h1>
+      <p class="svc-meta">
+        <span>দায়িত্বপ্রাপ্ত দপ্তর <b>ইমিগ্রেশন ও পাসপোর্ট অধিদপ্তর</b></span>
+        <span>শ্রেণি <b>পাসপোর্ট, ভিসা ও ইমিগ্রেশন</b></span>
+        <span>এই দপ্তরের একমাত্র সেবা নিবন্ধনে</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================ CONSOLE
+       The destination panel. The one thing this register does that no
+       portal anywhere does is state, before the click, exactly which host
+       the link resolves to and whether that host is still inside the
+       government — so on this page that statement is the lit object, and
+       the action sits inside it rather than floating somewhere above.
+       ================================================================== -->
+  <div class="console-wrap">
+    <div>
+      <div class="console dest-card">
+        <p class="dest-lab">এই সেবার লিঙ্কটি আপনাকে নিয়ে যাবে</p>
+        <p class="dest-host"><span>dip.gov.bd</span></p>
+        <p class="dest-flags"><span class="ok">সরকারি ঠিকানা</span><span class="ok">নিরাপদ সংযোগ</span></p>
+        <p class="dest-url" lang="en">https://dip.gov.bd/pages/static-pages/6922dbb5933eb65569e0bfc5</p>
+        <p><a class="dest-go" href="https://dip.gov.bd/pages/static-pages/6922dbb5933eb65569e0bfc5">সেবায় যান <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The home page's map again, with this one service picked out of it.
+       bindu.js reads down the register to this row, then runs a line from
+       its dot to the card above, which says where the link goes. -->
+  <figure class="bindu bindu--one">
+    <svg class="bindu-svg is-in is-settled" viewBox="0 0 306.4 420" role="img" width="306.4" height="420"
+       aria-label="বাংলাদেশের মানচিত্রের আকারে সাজানো ২৭৪টি বিন্দু, নিবন্ধনের প্রতিটি সেবার জন্য একটি। উজ্জ্বল বিন্দুটি এই সেবা, নিবন্ধনের ১৯০ নম্বর সারি।">
+    <path class="bd-land" pathLength="1" d="M294.1 328.4L295.2 334.6L294.1 344.9L295.0 361.0L295.9 366.1L298.1 373.0L297.8 375.4L295.1 377.7L293.8 377.8L290.9 370.1L283.1 369.4L281.9 368.5L280.2 364.0L278.2 363.3L275.8 366.2L272.8 366.3L269.2 374.2L269.6 378.2L269.0 382.6L272.1 388.2L274.6 390.3L274.4 398.5L278.9 410.1L278.9 411.5L278.0 411.8L271.1 399.1L270.1 394.7L266.4 391.2L261.3 384.0L260.8 374.2L255.0 364.6L254.8 363.5L255.7 364.0L256.9 361.5L257.9 360.8L259.1 361.2L257.7 359.2L257.3 356.5L259.4 354.0L259.1 352.9L260.2 351.2L260.2 349.4L259.4 348.8L259.8 346.9L259.6 346.3L259.1 347.3L258.0 350.6L256.9 350.6L256.5 349.8L256.9 346.8L255.6 347.9L254.8 346.1L255.0 344.6L257.3 343.1L256.9 342.7L255.9 343.5L255.5 342.9L257.3 340.8L252.2 341.7L251.6 341.2L252.4 338.1L253.5 337.5L253.3 336.2L254.8 334.7L252.7 336.2L251.6 330.6L250.5 329.0L248.9 319.5L248.8 317.2L249.6 317.6L249.3 316.7L248.7 316.8L247.9 319.0L246.2 314.7L246.5 312.0L247.9 310.2L247.8 309.1L246.1 307.8L245.9 306.1L250.0 304.1L252.2 298.1L250.9 298.1L250.3 302.2L244.8 306.4L245.0 307.5L247.0 308.7L247.0 310.0L246.0 310.9L244.6 310.8L243.6 309.2L241.9 299.0L237.6 290.6L229.6 279.3L227.6 278.5L225.1 275.2L224.2 275.1L223.9 272.7L225.9 265.4L224.2 270.3L221.3 272.5L221.2 275.7L219.3 274.5L216.9 274.2L218.2 275.1L217.8 276.4L213.4 276.7L216.0 278.0L215.1 279.5L210.5 279.5L210.4 278.0L206.6 277.5L207.6 279.4L205.7 279.9L205.7 280.4L211.1 282.0L211.7 283.4L210.3 287.8L207.9 290.0L203.1 291.1L200.7 289.9L196.3 280.5L195.4 280.8L197.2 283.6L197.5 286.9L194.2 287.9L191.5 287.1L189.4 284.9L187.4 280.5L184.8 280.4L183.8 277.5L182.2 276.5L177.4 262.9L171.8 254.5L172.5 246.0L174.2 240.6L173.2 238.4L173.8 236.9L173.4 236.4L171.8 236.9L170.7 235.5L170.0 228.1L170.5 226.6L172.1 225.6L175.7 225.6L177.2 224.8L177.3 222.3L176.6 221.0L174.9 220.9L176.4 222.7L176.0 224.2L174.2 223.4L170.5 225.3L169.2 222.4L169.5 220.4L170.5 218.8L172.1 218.1L170.7 217.4L167.4 218.5L167.8 219.5L166.7 220.3L164.6 220.3L162.2 219.0L163.6 220.8L168.5 222.0L168.7 228.1L167.0 232.6L152.6 229.3L148.0 227.0L148.0 227.8L156.7 233.4L159.2 236.6L163.9 238.3L168.1 238.7L170.7 243.1L170.9 245.5L169.6 243.9L169.9 250.9L168.2 253.3L167.1 253.5L167.8 251.8L167.4 251.3L165.1 253.4L160.8 253.9L160.5 255.1L164.4 264.5L166.2 265.9L165.0 267.1L162.2 266.8L161.0 268.3L159.7 272.5L157.9 272.9L158.9 273.8L158.7 274.7L157.8 275.0L157.1 274.2L155.7 275.2L159.6 277.1L160.2 275.8L161.3 276.0L163.3 278.7L164.5 285.4L163.7 286.7L161.1 287.6L160.1 293.4L161.4 291.5L161.2 289.5L162.0 287.8L165.2 287.3L167.5 288.7L170.4 295.3L169.1 294.8L169.1 296.3L171.2 301.3L170.8 305.5L167.4 313.1L163.8 314.9L160.6 321.4L158.0 321.1L156.6 319.9L158.8 313.4L157.9 310.6L158.1 307.6L157.1 307.3L156.9 312.7L158.1 313.6L158.2 314.8L157.0 317.2L156.2 317.2L155.5 320.8L153.2 324.3L149.4 336.6L146.0 339.5L143.9 340.4L138.1 338.4L138.3 336.4L139.4 336.6L138.9 335.7L140.2 333.6L140.2 331.5L138.5 335.1L136.5 336.8L133.8 336.2L134.4 330.7L135.1 329.2L137.7 326.9L138.9 323.2L142.6 319.2L144.6 319.5L145.9 318.5L147.3 315.2L147.1 313.4L145.2 317.9L141.6 319.4L137.9 323.4L135.9 327.3L134.7 327.8L132.1 326.9L133.0 324.1L134.5 322.8L135.0 318.0L137.2 315.8L135.6 316.4L133.8 320.9L131.2 323.9L131.2 327.8L130.3 328.6L128.2 327.1L126.9 322.7L126.1 313.2L124.8 310.6L124.6 308.3L126.0 304.2L132.9 293.6L129.0 297.1L127.3 300.3L124.3 298.5L124.8 303.7L122.2 308.7L123.6 312.6L124.2 320.7L122.6 322.1L119.6 321.7L122.7 324.6L122.6 328.8L125.2 333.7L124.8 334.7L122.9 335.2L120.6 337.7L118.9 338.5L118.2 338.6L117.6 337.3L114.0 338.4L111.0 337.1L110.5 335.1L111.1 333.9L110.1 332.0L108.4 335.7L110.3 338.7L113.5 341.5L111.4 343.8L109.1 342.9L106.9 343.1L107.5 345.9L106.3 347.2L103.2 343.6L102.6 339.6L102.8 338.0L104.9 334.7L105.4 324.8L107.5 319.2L105.1 313.1L107.5 309.5L108.8 304.1L106.0 308.1L106.3 310.3L104.0 313.0L105.7 317.0L105.9 319.2L104.1 327.3L102.9 327.9L102.4 323.9L103.2 320.9L100.4 314.1L100.4 308.3L99.4 306.9L98.8 311.4L99.4 319.9L100.5 317.6L102.0 321.4L101.5 324.1L100.2 324.8L102.3 329.5L101.7 333.1L98.7 336.4L98.7 341.7L95.0 346.0L94.3 346.1L92.7 344.3L92.5 338.5L93.8 333.6L91.6 328.8L91.8 334.2L90.1 336.1L88.4 339.8L87.3 338.9L88.0 343.3L86.7 347.3L88.2 348.7L85.1 350.9L82.7 350.3L82.3 349.1L83.3 346.6L81.3 339.7L80.4 339.8L79.2 341.3L76.0 339.4L74.4 332.7L75.2 326.9L73.1 322.5L73.3 318.1L74.4 316.7L74.3 315.0L73.4 312.6L70.0 307.5L70.9 306.9L69.6 304.3L68.8 300.0L69.6 297.9L67.6 291.1L64.9 289.7L66.3 288.7L66.7 287.2L63.7 276.6L65.5 273.7L66.0 269.3L62.8 267.1L59.3 260.5L60.1 253.8L61.0 252.0L66.6 246.3L66.9 245.0L58.3 242.6L55.4 243.7L50.4 241.6L49.7 238.8L51.8 235.1L55.0 225.5L54.2 224.8L51.8 226.9L50.9 225.0L47.3 222.3L44.9 218.6L42.5 218.4L41.9 217.7L42.2 215.9L40.7 215.2L41.9 208.2L41.4 205.8L42.9 202.8L42.9 200.3L43.9 199.5L47.7 199.3L51.5 195.5L50.7 190.7L52.2 187.7L50.7 187.4L49.0 184.7L49.2 179.8L50.2 178.3L52.6 177.3L53.5 175.6L53.0 170.6L51.5 168.7L48.1 167.1L46.5 170.1L36.5 168.6L31.8 164.9L15.4 156.2L13.5 155.8L12.0 153.4L11.8 149.0L10.2 146.7L8.0 145.9L9.7 141.3L10.0 138.3L11.5 137.9L12.2 135.4L13.4 135.1L15.5 132.1L13.9 127.1L17.0 125.4L19.4 125.1L21.3 127.0L21.9 129.6L26.3 130.4L26.9 130.0L30.2 125.1L31.2 121.7L33.4 117.8L33.7 109.3L34.4 108.2L36.5 107.8L41.8 109.5L44.3 107.9L46.5 108.0L52.2 109.8L55.9 110.2L58.0 107.7L64.7 109.7L63.8 108.2L64.9 108.0L65.0 105.4L67.9 102.9L68.5 101.5L67.9 100.3L63.4 100.3L61.9 98.9L59.5 98.2L56.9 93.9L57.8 89.5L55.2 86.5L53.2 85.7L53.3 86.9L51.0 87.2L48.5 89.2L43.9 86.9L39.9 86.6L36.5 82.2L33.3 80.2L33.0 75.9L26.8 70.9L23.0 66.4L20.9 65.4L14.7 67.4L12.1 63.5L11.3 58.1L14.5 50.8L16.1 49.5L16.5 47.4L15.4 45.7L16.9 41.9L20.4 39.1L27.1 36.6L27.8 32.0L33.8 26.3L37.9 27.0L35.6 19.9L28.8 17.8L27.7 20.3L26.4 19.1L28.8 11.2L30.8 8.0L31.4 8.4L31.6 12.6L32.5 13.5L35.7 14.7L39.7 18.4L43.8 19.4L45.1 21.5L47.9 22.6L47.6 24.3L48.6 24.7L48.6 25.9L51.2 27.9L51.4 28.7L50.8 30.0L47.2 32.4L48.3 33.2L53.6 31.2L55.9 32.1L57.4 35.4L58.5 35.9L59.5 35.5L60.4 33.2L61.7 32.3L63.4 32.6L66.1 35.4L67.9 36.0L70.7 35.3L72.0 34.4L71.6 33.1L69.7 32.4L70.0 30.9L68.3 31.3L67.3 28.7L64.0 27.3L62.7 25.9L62.6 24.7L63.9 22.2L65.8 20.9L70.1 24.4L72.2 25.0L72.9 27.4L75.9 28.8L75.4 30.0L73.8 29.7L73.8 31.6L76.0 36.0L77.0 41.5L82.8 44.8L84.4 47.6L90.5 51.8L94.1 50.6L95.3 52.2L100.0 51.8L102.0 54.4L103.5 54.5L104.6 50.2L107.9 46.7L107.4 45.8L105.1 45.6L105.1 44.8L107.4 43.3L105.2 42.6L104.8 41.7L106.3 39.9L108.1 40.2L108.0 36.4L110.5 36.1L110.7 40.4L114.6 41.5L116.6 45.8L117.0 49.4L119.1 52.5L120.6 52.0L121.5 53.1L121.3 54.1L119.2 55.3L121.9 56.5L118.7 64.7L121.9 77.2L121.2 87.3L119.4 95.3L120.9 101.5L126.5 100.7L140.5 106.6L150.3 108.8L155.2 110.9L163.8 109.6L168.9 110.1L171.5 109.4L176.8 110.7L178.7 109.6L179.7 109.7L182.2 111.2L183.9 111.5L209.9 107.3L213.0 108.9L222.3 111.8L225.3 111.9L230.7 110.2L232.6 112.4L235.3 112.7L236.7 112.5L237.7 110.7L239.8 111.3L241.0 109.7L251.7 109.0L255.2 109.5L260.1 108.7L263.8 109.9L265.3 111.6L268.8 112.2L272.6 115.4L277.0 116.2L278.6 118.0L281.9 119.7L282.3 121.7L283.9 122.2L286.5 124.2L286.2 125.0L288.4 126.3L289.0 128.6L288.0 130.8L281.9 132.6L276.2 128.9L273.8 128.0L272.0 128.8L272.6 136.7L269.5 145.7L268.2 151.8L264.9 154.9L264.7 162.4L263.5 164.1L261.9 164.8L254.8 164.5L256.2 168.6L253.0 166.6L251.7 167.1L252.0 172.4L250.2 179.5L248.2 179.7L246.3 177.8L245.8 175.1L241.2 174.2L240.6 175.2L241.2 179.1L239.3 180.5L237.0 179.6L234.7 175.6L233.2 182.2L231.7 183.8L227.6 184.5L220.5 183.3L217.9 183.5L216.4 190.7L212.4 191.2L208.7 196.7L208.5 198.6L209.5 201.0L208.0 206.1L207.4 207.2L204.0 208.2L203.4 209.6L203.7 211.1L205.7 212.0L206.1 213.0L205.6 214.1L203.9 214.2L204.0 217.0L207.4 225.0L209.4 226.8L211.3 233.3L213.2 234.6L211.8 236.4L214.8 252.0L216.3 254.0L218.4 254.6L217.5 243.6L218.5 241.0L219.9 240.9L222.6 244.2L222.8 243.6L223.2 245.4L224.3 246.3L228.0 259.2L231.4 261.0L232.0 262.7L233.9 260.4L235.8 260.5L239.5 259.2L241.5 257.2L242.6 254.7L243.9 254.4L245.1 252.8L241.9 240.3L243.0 236.9L246.5 231.5L252.0 228.4L254.2 225.0L254.3 222.3L252.7 214.4L253.1 209.4L254.0 209.4L259.2 215.1L261.7 213.8L264.8 209.7L267.4 208.8L270.2 214.5L271.1 213.6L271.9 210.4L273.0 209.8L274.3 210.5L273.8 217.2L276.9 229.4L278.4 231.3L278.5 233.2L279.9 234.7L280.4 239.8L278.9 243.4L278.5 247.2L280.6 263.9L281.8 265.7L283.8 266.5L284.7 267.7L285.7 275.1L288.2 277.6L289.1 279.6L289.4 288.8L294.2 315.5L294.1 317.2L291.7 318.2L294.1 328.4ZM253.9 343.1L254.1 346.2L256.4 350.7L256.9 353.3L256.1 359.1L255.5 360.3L251.3 360.3L251.7 361.7L250.2 362.0L248.9 359.4L250.0 355.2L248.4 348.0L248.8 345.5L249.9 343.5L251.5 344.3L250.9 348.2L252.3 345.4L251.8 342.2L253.9 341.7L253.9 343.1ZM76.7 341.7L78.2 342.7L78.6 344.5L77.8 345.7L75.9 344.7L72.7 340.9L73.5 337.6L72.3 332.5L73.7 333.4L75.3 340.9L76.7 341.7ZM250.9 336.0L247.4 345.5L246.9 344.3L247.9 338.7L247.7 334.1L249.6 331.5L250.9 336.0ZM169.6 327.8L170.4 331.0L169.4 331.3L168.8 332.8L167.8 332.5L166.3 335.3L165.0 336.3L163.9 336.2L165.7 335.3L164.4 333.8L165.1 331.0L169.6 327.8ZM153.2 331.0L155.6 327.3L157.1 326.9L153.8 336.4L152.6 337.5L152.3 334.2L153.2 331.0ZM159.6 324.1L162.8 328.5L162.2 330.6L158.4 333.6L157.6 333.2L157.1 331.0L158.2 328.5L158.4 324.3L159.2 323.6L159.6 324.1ZM166.5 322.7L166.1 322.3L162.7 324.5L163.2 321.5L167.5 317.6L170.8 315.8L169.6 319.9L169.1 318.0L167.5 325.3L166.1 326.9L164.3 326.9L163.9 325.3L166.5 322.7ZM191.5 313.0L192.1 312.5L192.4 313.4L192.4 317.1L191.9 318.7L190.7 319.0L190.1 316.0L191.1 312.5L191.5 313.0ZM192.2 311.5L191.2 311.1L193.6 302.2L194.8 306.4L192.2 311.5ZM204.5 302.7L205.9 305.2L206.9 311.5L204.0 317.0L199.1 320.8L196.5 320.5L195.4 319.0L198.8 313.9L199.8 300.5L200.9 300.3L204.5 302.7ZM171.2 298.1L170.1 297.8L170.1 296.5L172.1 297.6L173.7 301.1L173.8 302.7L173.0 300.9L172.5 302.1L172.5 306.0L171.2 298.1ZM205.1 292.7L207.7 292.0L208.4 293.3L207.8 294.8L205.2 296.3L203.6 296.4L202.3 295.6L202.9 293.7L205.1 292.7ZM224.5 287.1L230.1 294.4L230.5 297.3L230.0 299.6L227.0 300.0L225.0 298.8L223.2 296.1L221.8 291.2L223.2 287.8L224.5 287.1ZM182.0 293.3L186.0 297.4L184.8 303.9L184.8 314.8L181.0 321.8L179.9 322.7L179.4 321.7L175.8 326.4L173.0 327.3L172.5 325.8L175.1 319.9L171.6 325.1L170.6 325.3L170.2 323.9L172.1 318.6L171.4 317.1L172.0 314.5L174.9 307.7L175.5 301.3L175.1 296.7L173.0 289.7L167.4 286.0L167.3 281.1L168.7 275.5L169.8 274.2L173.2 273.4L175.3 279.7L179.2 286.4L180.5 291.8L182.0 293.3ZM172.8 269.2L174.9 272.0L169.4 271.6L165.7 274.6L165.9 277.4L165.0 278.5L163.3 275.7L160.9 274.8L162.0 268.1L166.1 268.0L166.5 267.0L169.5 266.9L172.8 269.2ZM174.2 262.1L172.1 262.1L174.2 264.5L172.3 264.3L169.9 261.7L165.2 262.1L164.2 260.5L165.5 258.4L167.6 256.7L169.1 256.5L174.2 262.1ZM164.4 254.2L164.7 255.3L161.8 258.4L160.9 254.6L164.4 254.2ZM165.2 236.9L162.9 237.1L159.8 234.2L159.3 232.6L160.9 232.6L166.2 235.0L168.6 236.8L169.1 238.3L165.6 236.1L165.2 236.9Z"/>
+    <path class="bd-river" pathLength="1" d="M270.4 292.7L269.3 292.8L267.7 292.0L267.1 292.4L267.3 293.8L266.8 295.0L264.7 296.5L263.2 296.7L260.6 295.7L260.0 296.1L259.8 298.1L259.3 298.5L256.4 298.5L253.5 297.6L253.3 298.0L252.2 298.1"/><path class="bd-river" pathLength="1" d="M205.5 165.9L205.5 169.7L204.9 171.8L204.1 172.6L202.6 173.0L201.0 172.5L200.2 173.0L199.7 174.6L195.1 179.2L195.2 180.4L197.1 182.5L197.8 184.7L197.2 186.0L193.6 189.9"/><path class="bd-river" pathLength="1" d="M281.8 121.0L280.8 120.6L279.3 121.2L277.3 119.5L275.4 121.1L273.7 123.3L272.4 123.6L271.8 124.9L270.2 125.1L265.1 128.7L264.0 128.7L263.0 128.1L260.4 129.3L258.9 130.7L253.5 130.7L246.9 128.3L244.8 127.9L243.6 129.8L242.9 128.4L239.5 126.4L239.0 122.7L237.1 121.7L238.9 121.7L237.6 119.8L238.4 119.8L238.4 119.3L236.9 119.0L233.9 120.7L232.4 119.3L231.8 119.8L231.3 119.5L230.7 117.8L229.8 118.4L229.6 117.5L228.4 117.4L227.4 115.6L225.2 116.8L224.2 115.0L222.7 114.8L221.2 115.5L218.4 119.6L218.5 120.6L219.9 122.2L219.9 124.0L219.6 124.5L218.7 124.1L217.0 128.7L217.3 130.2L219.0 132.6L217.7 135.5L219.6 137.4L219.0 140.8L216.9 144.1L214.3 145.4L214.5 146.6L213.4 148.9L212.6 148.7L210.4 150.7L207.5 156.0L206.6 156.8L206.6 155.8L206.1 155.8L205.2 157.3L207.0 158.6L206.0 159.0L207.8 160.1L207.8 161.3L205.2 164.4L205.1 165.0L205.9 165.5L205.5 165.9"/><path class="bd-river" pathLength="1" d="M193.6 189.9L193.1 190.8L191.1 192.0L185.8 193.1L185.2 194.3L186.0 198.3L184.5 199.2L181.6 199.2L180.0 200.4L180.0 204.0L177.6 209.5L179.1 210.9L179.5 212.3L179.0 213.2L177.2 214.4L175.2 214.3L173.1 213.2L172.6 214.6L173.2 216.5L172.6 217.8"/><path class="bd-river" pathLength="1" d="M178.4 213.8L180.7 216.3L178.8 217.1L178.5 217.7L179.0 218.5L176.4 220.9"/><path class="bd-river" pathLength="1" d="M118.4 68.3L115.8 73.2L114.9 77.5L113.3 81.5L113.9 87.7L113.3 93.6L111.6 98.8L113.5 102.9L113.6 104.5L113.2 106.1L110.8 110.0L108.8 116.1L108.0 124.1L108.3 126.4L110.8 130.3L111.8 135.8L114.4 140.3L115.4 145.4L117.2 149.9L117.7 152.5L116.5 164.8L116.9 170.9L115.5 175.0L116.2 177.1L115.9 181.9L113.2 189.3L113.5 193.3L115.1 198.3L118.8 204.3L123.2 207.8L126.6 212.8L131.4 214.8L141.3 221.6L147.1 226.4"/><path class="bd-river" pathLength="1" d="M116.9 171.5L120.1 174.8L120.2 176.7L121.4 176.9L121.8 178.9L121.4 180.9L122.0 181.4L125.0 181.4L126.5 184.2L128.0 184.5L128.5 185.8L130.4 188.0L133.9 188.3L135.5 187.9L135.1 188.9L138.2 190.0L138.8 192.6L139.5 193.4L142.4 195.5L143.3 195.0L145.6 196.2L147.3 198.6L148.0 201.6L146.3 207.1L146.1 209.0L148.4 209.1L151.3 207.1L152.1 207.5L154.9 210.5L158.8 211.9L161.6 214.8L162.2 215.7L161.0 216.1L161.1 217.3L162.2 219.0"/><path class="bd-river" pathLength="1" d="M69.2 36.3L72.9 40.2L74.6 41.0L75.3 42.0L77.8 46.8L79.4 51.0L80.0 54.9L83.9 57.1L87.7 61.1L89.4 63.5L91.7 63.5L94.3 64.3L99.8 68.5L100.5 70.7L101.9 71.9L103.3 74.4L103.1 77.2L104.6 82.5L105.7 83.7L111.0 84.8L111.4 85.7L111.5 88.8L113.3 91.3"/><path class="bd-river" pathLength="1" d="M49.4 167.4L39.1 165.1L38.4 165.7L34.6 166.2L33.4 165.8L31.0 163.6L26.0 156.9L20.8 158.6"/><path class="bd-river" pathLength="1" d="M52.6 177.8L54.3 180.2L57.2 182.0L58.4 182.2L63.6 180.0L65.1 178.6L67.5 179.2L71.8 183.8L72.3 185.5L73.8 187.8L73.7 190.6L75.0 191.9"/><path class="bd-river" pathLength="1" d="M52.3 192.7L54.1 192.8L55.0 193.6L56.1 193.0L59.5 195.0L60.8 196.7L60.8 198.0L59.8 198.7L61.5 199.2L60.6 200.6L61.3 211.0L60.4 212.5L59.5 211.9L58.6 212.3L58.9 215.0L58.5 215.3L56.7 216.0L55.3 215.5L54.7 216.0L54.5 217.0L55.0 218.1L53.1 218.8L53.1 220.3L54.3 221.3L56.5 225.7L58.7 225.6L59.1 229.5L61.1 228.9L62.9 226.6L63.6 226.5L63.6 229.8L62.5 230.7L62.8 231.2L65.1 231.2L65.6 231.8L65.0 233.6L64.1 233.1L63.5 234.1L67.6 234.4L68.8 233.8L69.1 232.3L67.4 231.2L67.9 230.4L70.5 232.6L70.1 233.5L70.9 234.5L70.4 239.5L70.8 241.0L69.2 242.9L69.3 243.7L70.3 244.5L70.9 243.9L71.8 244.4L72.9 246.4L72.1 247.0L74.2 249.2L77.0 253.7L75.6 255.7L74.4 259.0L74.6 260.5L75.3 260.7L76.5 260.4L77.0 261.2L75.2 262.3L75.3 263.4L77.6 263.7L78.1 266.1L77.0 265.9L76.5 266.4L77.4 267.7L77.9 270.8L78.5 271.0L79.1 270.5L79.5 271.0L78.9 271.7L79.1 272.9L81.0 271.6L81.5 271.7L81.6 272.3L80.4 274.8L81.4 274.3L82.1 276.1L84.7 277.1L85.6 276.8L89.0 279.8L88.6 280.8L86.0 278.9L86.3 280.6L88.6 283.6L87.8 284.4L87.9 286.1"/><path class="bd-river" pathLength="1" d="M75.0 191.9L79.5 194.9L81.2 195.3L86.4 194.7L89.7 195.2L98.8 199.7L102.8 202.8L104.4 203.1L108.4 201.1L114.0 200.2L116.5 200.8"/><path class="bd-river" pathLength="1" d="M75.0 191.9L76.0 194.9L80.6 198.5L81.2 200.1L82.7 200.4L85.1 203.0L85.9 207.4L89.0 209.6L91.6 212.9L95.3 212.4L95.9 212.7L100.4 219.2L101.5 221.5L102.5 222.1L100.7 223.7L101.1 225.6L102.1 224.1L103.9 224.3L107.1 226.5L108.8 233.5L107.1 232.6L107.0 234.8L107.9 237.3L109.5 239.2L111.4 239.2L108.9 242.5L112.2 243.4L112.2 246.0L113.1 247.2L113.9 247.3L115.7 246.2L117.0 247.2L116.8 247.8L115.6 248.4L114.1 250.8L112.3 249.5L112.5 251.4L113.3 252.3L114.9 252.8L117.0 257.0L120.9 261.2L121.8 263.5L128.7 268.6L132.7 275.9L133.1 281.6L133.8 282.7L133.2 286.4L133.8 289.7L132.9 293.6"/><path class="bd-river" pathLength="1" d="M137.8 219.3L136.6 223.9L139.4 228.9L138.2 229.7L137.5 232.3L136.4 232.1L137.0 233.1L139.6 233.7L140.7 238.5L139.9 239.1L138.5 238.3L138.5 241.1L138.9 241.1L139.6 239.7L140.3 239.9L141.1 240.6L141.4 242.7L145.7 243.5L146.3 244.4L145.7 245.8"/><path class="bd-river" pathLength="1" d="M145.7 245.8L145.8 246.2L148.0 246.9L148.3 248.7L147.6 250.4L150.8 250.9L152.3 251.6L153.2 252.8L152.7 252.8L153.1 253.7L151.2 254.9L150.6 256.0L152.7 256.3L152.8 257.5L152.2 258.6L154.7 260.6L156.5 263.4L156.6 264.5L155.3 265.6L155.2 269.4L156.1 273.0L157.1 274.2"/><path class="bd-river" pathLength="1" d="M87.9 286.1L86.6 283.7L86.0 283.6L85.5 284.4L85.5 285.7L86.4 287.5L85.2 289.3L85.3 292.1L87.7 295.3L86.5 295.8L85.7 296.8L85.5 298.1L86.0 299.5L85.3 300.2L85.4 301.0L86.9 302.7L86.2 304.0L86.8 305.7L88.1 307.2L89.4 307.8L88.7 310.5L91.0 318.0L92.0 318.7L93.8 321.0L91.2 325.5L91.6 328.8"/><path class="bd-river" pathLength="1" d="M87.9 286.1L88.1 286.9L89.1 287.0L91.2 286.0L94.2 287.8L96.2 290.7L95.9 293.5L96.6 295.4L97.4 304.2L99.4 306.9"/><path class="bd-river" pathLength="1" d="M169.3 260.7L169.4 258.7L169.8 258.1L170.8 258.9L170.6 259.8L172.1 261.0L172.5 262.1"/><path class="bd-river" pathLength="1" d="M174.4 294.8L176.3 294.1L177.0 294.4L177.1 297.3L175.9 299.8"/><path class="bd-river" pathLength="1" d="M177.3 296.2L177.8 296.0L178.2 296.4L178.9 299.5L179.5 299.8L180.9 299.5L183.3 301.8L184.7 302.3"/>
+    <circle class="bd bd--in" data-bd="0" cx="37.6" cy="33.6" r="2.9"/><circle class="bd bd--in" data-bd="1" cx="52.4" cy="33.6" r="2.9"/><circle class="bd bd--in" data-bd="2" cx="30.2" cy="46.5" r="2.9"/><circle class="bd bd--in" data-bd="3" cx="45" cy="46.5" r="2.9"/><circle class="bd bd--out" data-bd="4" cx="59.8" cy="46.5" r="4.3"/><circle class="bd bd--in" data-bd="5" cx="74.6" cy="46.5" r="2.9"/><circle class="bd bd--in" data-bd="6" cx="22.8" cy="59.3" r="2.9"/><circle class="bd bd--out" data-bd="7" cx="37.6" cy="59.3" r="4.3"/><circle class="bd bd--out" data-bd="8" cx="52.4" cy="59.3" r="4.3"/><circle class="bd bd--out is-mate" data-bd="9" cx="67.2" cy="59.3" r="4.3"/><circle class="bd bd--out" data-bd="10" cx="82" cy="59.3" r="4.3"/><circle class="bd bd--in" data-bd="11" cx="96.8" cy="59.3" r="2.9"/><circle class="bd bd--out" data-bd="12" cx="111.6" cy="59.3" r="4.3"/><circle class="bd bd--in" data-bd="13" cx="30.2" cy="72.1" r="2.9"/><circle class="bd bd--in" data-bd="14" cx="45" cy="72.1" r="2.9"/><circle class="bd bd--in" data-bd="15" cx="59.8" cy="72.1" r="2.9"/><circle class="bd bd--in" data-bd="16" cx="74.6" cy="72.1" r="2.9"/><circle class="bd bd--in" data-bd="17" cx="89.4" cy="72.1" r="2.9"/><circle class="bd bd--out" data-bd="18" cx="104.2" cy="72.1" r="4.3"/><circle class="bd bd--in" data-bd="19" cx="119" cy="72.1" r="2.9"/><circle class="bd bd--in" data-bd="20" cx="52.4" cy="84.9" r="2.9"/><circle class="bd bd--out" data-bd="21" cx="67.2" cy="84.9" r="4.3"/><circle class="bd bd--in" data-bd="22" cx="82" cy="84.9" r="2.9"/><circle class="bd bd--out" data-bd="23" cx="96.8" cy="84.9" r="4.3"/><circle class="bd bd--in" data-bd="24" cx="111.6" cy="84.9" r="2.9"/><circle class="bd bd--in" data-bd="25" cx="59.8" cy="97.7" r="2.9"/><circle class="bd bd--in" data-bd="26" cx="74.6" cy="97.7" r="2.9"/><circle class="bd bd--in" data-bd="27" cx="89.4" cy="97.7" r="2.9"/><circle class="bd bd--in" data-bd="28" cx="104.2" cy="97.7" r="2.9"/><circle class="bd bd--in" data-bd="29" cx="119" cy="97.7" r="2.9"/><circle class="bd bd--in" data-bd="30" cx="37.6" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="31" cx="52.4" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="32" cx="67.2" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="33" cx="82" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="34" cx="96.8" cy="110.5" r="2.9"/><circle class="bd bd--out" data-bd="35" cx="111.6" cy="110.5" r="4.3"/><circle class="bd bd--in" data-bd="36" cx="126.4" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="37" cx="141.2" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="38" cx="170.8" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="39" cx="200.4" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="40" cx="215.2" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="41" cx="230" cy="110.5" r="2.9"/><circle class="bd bd--in" data-bd="42" cx="244.8" cy="110.5" r="2.9"/><circle class="bd bd--out" data-bd="43" cx="259.6" cy="110.5" r="4.3"/><circle class="bd bd--in" data-bd="44" cx="45" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="45" cx="59.8" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="46" cx="74.6" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="47" cx="89.4" cy="123.4" r="2.9"/><circle class="bd bd--out" data-bd="48" cx="104.2" cy="123.4" r="4.3"/><circle class="bd bd--out" data-bd="49" cx="119" cy="123.4" r="4.3"/><circle class="bd bd--in" data-bd="50" cx="133.8" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="51" cx="148.6" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="52" cx="163.4" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="53" cx="178.2" cy="123.4" r="2.9"/><circle class="bd bd--out" data-bd="54" cx="193" cy="123.4" r="4.3"/><circle class="bd bd--in" data-bd="55" cx="207.8" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="56" cx="222.6" cy="123.4" r="2.9"/><circle class="bd bd--in" data-bd="57" cx="237.4" cy="123.4" r="2.9"/><circle class="bd bd--out" data-bd="58" cx="252.2" cy="123.4" r="4.3"/><circle class="bd bd--in" data-bd="59" cx="267" cy="123.4" r="2.9"/><circle class="bd bd--out" data-bd="60" cx="281.8" cy="123.4" r="4.3"/><circle class="bd bd--in" data-bd="61" cx="22.8" cy="136.2" r="2.9"/><circle class="bd bd--in" data-bd="62" cx="37.6" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="63" cx="52.4" cy="136.2" r="4.3"/><circle class="bd bd--in" data-bd="64" cx="67.2" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="65" cx="82" cy="136.2" r="4.3"/><circle class="bd bd--in is-mate" data-bd="66" cx="96.8" cy="136.2" r="2.9"/><circle class="bd bd--in is-mate" data-bd="67" cx="111.6" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="68" cx="126.4" cy="136.2" r="4.3"/><circle class="bd bd--in" data-bd="69" cx="141.2" cy="136.2" r="2.9"/><circle class="bd bd--in" data-bd="70" cx="156" cy="136.2" r="2.9"/><circle class="bd bd--in" data-bd="71" cx="170.8" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="72" cx="185.6" cy="136.2" r="4.3"/><circle class="bd bd--in" data-bd="73" cx="200.4" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="74" cx="215.2" cy="136.2" r="4.3"/><circle class="bd bd--in" data-bd="75" cx="230" cy="136.2" r="2.9"/><circle class="bd bd--in" data-bd="76" cx="244.8" cy="136.2" r="2.9"/><circle class="bd bd--out" data-bd="77" cx="259.6" cy="136.2" r="4.3"/><circle class="bd bd--in" data-bd="78" cx="15.4" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="79" cx="30.2" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="80" cx="45" cy="149" r="2.9"/><circle class="bd bd--in is-mate" data-bd="81" cx="59.8" cy="149" r="2.9"/><circle class="bd bd--out" data-bd="82" cx="74.6" cy="149" r="4.3"/><circle class="bd bd--in" data-bd="83" cx="89.4" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="84" cx="104.2" cy="149" r="2.9"/><circle class="bd bd--out" data-bd="85" cx="119" cy="149" r="4.3"/><circle class="bd bd--out" data-bd="86" cx="133.8" cy="149" r="4.3"/><circle class="bd bd--in" data-bd="87" cx="148.6" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="88" cx="163.4" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="89" cx="178.2" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="90" cx="193" cy="149" r="2.9"/><circle class="bd bd--out" data-bd="91" cx="207.8" cy="149" r="4.3"/><circle class="bd bd--out" data-bd="92" cx="222.6" cy="149" r="4.3"/><circle class="bd bd--in" data-bd="93" cx="237.4" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="94" cx="252.2" cy="149" r="2.9"/><circle class="bd bd--in" data-bd="95" cx="267" cy="149" r="2.9"/><circle class="bd bd--out" data-bd="96" cx="37.6" cy="161.8" r="4.3"/><circle class="bd bd--in" data-bd="97" cx="52.4" cy="161.8" r="2.9"/><circle class="bd bd--in is-mate" data-bd="98" cx="67.2" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="99" cx="82" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="100" cx="96.8" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="101" cx="111.6" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="102" cx="126.4" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="103" cx="141.2" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="104" cx="156" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="105" cx="170.8" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="106" cx="185.6" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="107" cx="200.4" cy="161.8" r="2.9"/><circle class="bd bd--out" data-bd="108" cx="215.2" cy="161.8" r="4.3"/><circle class="bd bd--in" data-bd="109" cx="230" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="110" cx="244.8" cy="161.8" r="2.9"/><circle class="bd bd--in" data-bd="111" cx="259.6" cy="161.8" r="2.9"/><circle class="bd bd--out" data-bd="112" cx="59.8" cy="174.6" r="4.3"/><circle class="bd bd--in" data-bd="113" cx="74.6" cy="174.6" r="2.9"/><circle class="bd bd--out" data-bd="114" cx="89.4" cy="174.6" r="4.3"/><circle class="bd bd--in" data-bd="115" cx="104.2" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="116" cx="119" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="117" cx="133.8" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="118" cx="148.6" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="119" cx="163.4" cy="174.6" r="2.9"/><circle class="bd bd--out" data-bd="120" cx="178.2" cy="174.6" r="4.3"/><circle class="bd bd--out" data-bd="121" cx="193" cy="174.6" r="4.3"/><circle class="bd bd--in" data-bd="122" cx="207.8" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="123" cx="222.6" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="124" cx="237.4" cy="174.6" r="2.9"/><circle class="bd bd--in" data-bd="125" cx="52.4" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="126" cx="67.2" cy="187.4" r="2.9"/><circle class="bd bd--out" data-bd="127" cx="82" cy="187.4" r="4.3"/><circle class="bd bd--in" data-bd="128" cx="96.8" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="129" cx="111.6" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="130" cx="126.4" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="131" cx="141.2" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="132" cx="156" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="133" cx="170.8" cy="187.4" r="2.9"/><circle class="bd bd--out" data-bd="134" cx="185.6" cy="187.4" r="4.3"/><circle class="bd bd--in" data-bd="135" cx="200.4" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="136" cx="215.2" cy="187.4" r="2.9"/><circle class="bd bd--in" data-bd="137" cx="45" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="138" cx="59.8" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="139" cx="74.6" cy="200.3" r="2.9"/><circle class="bd bd--out" data-bd="140" cx="89.4" cy="200.3" r="4.3"/><circle class="bd bd--out" data-bd="141" cx="104.2" cy="200.3" r="4.3"/><circle class="bd bd--in" data-bd="142" cx="119" cy="200.3" r="2.9"/><circle class="bd bd--out" data-bd="143" cx="133.8" cy="200.3" r="4.3"/><circle class="bd bd--in" data-bd="144" cx="148.6" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="145" cx="163.4" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="146" cx="178.2" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="147" cx="193" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="148" cx="207.8" cy="200.3" r="2.9"/><circle class="bd bd--in" data-bd="149" cx="52.4" cy="213.1" r="2.9"/><circle class="bd bd--out" data-bd="150" cx="67.2" cy="213.1" r="4.3"/><circle class="bd bd--in" data-bd="151" cx="82" cy="213.1" r="2.9"/><circle class="bd bd--out" data-bd="152" cx="96.8" cy="213.1" r="4.3"/><circle class="bd bd--in" data-bd="153" cx="111.6" cy="213.1" r="2.9"/><circle class="bd bd--in" data-bd="154" cx="126.4" cy="213.1" r="2.9"/><circle class="bd bd--out" data-bd="155" cx="141.2" cy="213.1" r="4.3"/><circle class="bd bd--in" data-bd="156" cx="156" cy="213.1" r="2.9"/><circle class="bd bd--in" data-bd="157" cx="170.8" cy="213.1" r="2.9"/><circle class="bd bd--out" data-bd="158" cx="185.6" cy="213.1" r="4.3"/><circle class="bd bd--in" data-bd="159" cx="200.4" cy="213.1" r="2.9"/><circle class="bd bd--out" data-bd="160" cx="59.8" cy="225.9" r="4.3"/><circle class="bd bd--in" data-bd="161" cx="74.6" cy="225.9" r="2.9"/><circle class="bd bd--out" data-bd="162" cx="89.4" cy="225.9" r="4.3"/><circle class="bd bd--out" data-bd="163" cx="104.2" cy="225.9" r="4.3"/><circle class="bd bd--out" data-bd="164" cx="119" cy="225.9" r="4.3"/><circle class="bd bd--in" data-bd="165" cx="133.8" cy="225.9" r="2.9"/><circle class="bd bd--in" data-bd="166" cx="148.6" cy="225.9" r="2.9"/><circle class="bd bd--out" data-bd="167" cx="163.4" cy="225.9" r="4.3"/><circle class="bd bd--in" data-bd="168" cx="178.2" cy="225.9" r="2.9"/><circle class="bd bd--in" data-bd="169" cx="193" cy="225.9" r="2.9"/><circle class="bd bd--in" data-bd="170" cx="207.8" cy="225.9" r="2.9"/><circle class="bd bd--in" data-bd="171" cx="267" cy="225.9" r="2.9"/><circle class="bd bd--in" data-bd="172" cx="52.4" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="173" cx="67.2" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="174" cx="82" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="175" cx="96.8" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="176" cx="111.6" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="177" cx="126.4" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="178" cx="141.2" cy="238.7" r="2.9"/><circle class="bd bd--out" data-bd="179" cx="156" cy="238.7" r="4.3"/><circle class="bd bd--in" data-bd="180" cx="185.6" cy="238.7" r="2.9"/><circle class="bd bd--out" data-bd="181" cx="200.4" cy="238.7" r="4.3"/><circle class="bd bd--out" data-bd="182" cx="244.8" cy="238.7" r="4.3"/><circle class="bd bd--in" data-bd="183" cx="259.6" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="184" cx="274.4" cy="238.7" r="2.9"/><circle class="bd bd--in" data-bd="185" cx="74.6" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="186" cx="89.4" cy="251.5" r="2.9"/><circle class="bd bd--out" data-bd="187" cx="104.2" cy="251.5" r="4.3"/><circle class="bd bd--in" data-bd="188" cx="119" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="190" cx="148.6" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="191" cx="163.4" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="192" cx="178.2" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="193" cx="193" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="194" cx="207.8" cy="251.5" r="2.9"/><circle class="bd bd--out" data-bd="195" cx="222.6" cy="251.5" r="4.3"/><circle class="bd bd--out" data-bd="196" cx="252.2" cy="251.5" r="4.3"/><circle class="bd bd--in" data-bd="197" cx="267" cy="251.5" r="2.9"/><circle class="bd bd--in" data-bd="198" cx="67.2" cy="264.4" r="2.9"/><circle class="bd bd--in" data-bd="199" cx="82" cy="264.4" r="2.9"/><circle class="bd bd--out" data-bd="200" cx="96.8" cy="264.4" r="4.3"/><circle class="bd bd--out" data-bd="201" cx="111.6" cy="264.4" r="4.3"/><circle class="bd bd--out" data-bd="202" cx="126.4" cy="264.4" r="4.3"/><circle class="bd bd--in" data-bd="203" cx="141.2" cy="264.4" r="2.9"/><circle class="bd bd--in" data-bd="204" cx="156" cy="264.4" r="2.9"/><circle class="bd bd--in" data-bd="205" cx="185.6" cy="264.4" r="2.9"/><circle class="bd bd--in" data-bd="206" cx="200.4" cy="264.4" r="2.9"/><circle class="bd bd--out" data-bd="207" cx="215.2" cy="264.4" r="4.3"/><circle class="bd bd--out" data-bd="208" cx="230" cy="264.4" r="4.3"/><circle class="bd bd--in" data-bd="209" cx="244.8" cy="264.4" r="2.9"/><circle class="bd bd--out" data-bd="210" cx="259.6" cy="264.4" r="4.3"/><circle class="bd bd--in" data-bd="211" cx="274.4" cy="264.4" r="2.9"/><circle class="bd bd--out" data-bd="212" cx="74.6" cy="277.2" r="4.3"/><circle class="bd bd--in" data-bd="213" cx="89.4" cy="277.2" r="2.9"/><circle class="bd bd--out" data-bd="214" cx="104.2" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="215" cx="119" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="216" cx="133.8" cy="277.2" r="4.3"/><circle class="bd bd--in" data-bd="217" cx="148.6" cy="277.2" r="2.9"/><circle class="bd bd--in" data-bd="218" cx="193" cy="277.2" r="2.9"/><circle class="bd bd--out" data-bd="219" cx="207.8" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="220" cx="237.4" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="221" cx="252.2" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="222" cx="267" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="223" cx="281.8" cy="277.2" r="4.3"/><circle class="bd bd--out" data-bd="224" cx="67.2" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="225" cx="82" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="226" cx="96.8" cy="290" r="4.3"/><circle class="bd bd--in" data-bd="227" cx="111.6" cy="290" r="2.9"/><circle class="bd bd--out" data-bd="228" cx="126.4" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="229" cx="141.2" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="230" cx="156" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="231" cx="244.8" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="232" cx="259.6" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="233" cx="274.4" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="234" cx="289.2" cy="290" r="4.3"/><circle class="bd bd--out" data-bd="235" cx="74.6" cy="302.8" r="4.3"/><circle class="bd bd--out" data-bd="236" cx="89.4" cy="302.8" r="4.3"/><circle class="bd bd--out" data-bd="237" cx="104.2" cy="302.8" r="4.3"/><circle class="bd bd--in" data-bd="238" cx="119" cy="302.8" r="2.9"/><circle class="bd bd--in" data-bd="239" cx="133.8" cy="302.8" r="2.9"/><circle class="bd bd--in" data-bd="240" cx="148.6" cy="302.8" r="2.9"/><circle class="bd bd--out" data-bd="241" cx="163.4" cy="302.8" r="4.3"/><circle class="bd bd--out" data-bd="242" cx="178.2" cy="302.8" r="4.3"/><circle class="bd bd--in" data-bd="243" cx="252.2" cy="302.8" r="2.9"/><circle class="bd bd--out" data-bd="244" cx="267" cy="302.8" r="4.3"/><circle class="bd bd--out" data-bd="245" cx="281.8" cy="302.8" r="4.3"/><circle class="bd bd--out is-mate" data-bd="246" cx="82" cy="315.6" r="4.3"/><circle class="bd bd--in" data-bd="247" cx="96.8" cy="315.6" r="2.9"/><circle class="bd bd--out" data-bd="248" cx="111.6" cy="315.6" r="4.3"/><circle class="bd bd--in" data-bd="249" cx="126.4" cy="315.6" r="2.9"/><circle class="bd bd--out" data-bd="250" cx="141.2" cy="315.6" r="4.3"/><circle class="bd bd--out" data-bd="251" cx="156" cy="315.6" r="4.3"/><circle class="bd bd--out" data-bd="252" cx="200.4" cy="315.6" r="4.3"/><circle class="bd bd--out" data-bd="253" cx="259.6" cy="315.6" r="4.3"/><circle class="bd bd--in" data-bd="254" cx="274.4" cy="315.6" r="2.9"/><circle class="bd bd--in" data-bd="255" cx="289.2" cy="315.6" r="2.9"/><circle class="bd bd--in" data-bd="256" cx="89.4" cy="328.4" r="2.9"/><circle class="bd bd--in" data-bd="257" cx="119" cy="328.4" r="2.9"/><circle class="bd bd--in" data-bd="258" cx="148.6" cy="328.4" r="2.9"/><circle class="bd bd--in" data-bd="259" cx="252.2" cy="328.4" r="2.9"/><circle class="bd bd--in" data-bd="260" cx="267" cy="328.4" r="2.9"/><circle class="bd bd--in" data-bd="261" cx="281.8" cy="328.4" r="2.9"/><circle class="bd bd--out" data-bd="262" cx="82" cy="341.3" r="4.3"/><circle class="bd bd--out" data-bd="263" cx="96.8" cy="341.3" r="4.3"/><circle class="bd bd--out" data-bd="264" cx="111.6" cy="341.3" r="4.3"/><circle class="bd bd--in" data-bd="265" cx="259.6" cy="341.3" r="2.9"/><circle class="bd bd--in" data-bd="266" cx="274.4" cy="341.3" r="2.9"/><circle class="bd bd--in" data-bd="267" cx="289.2" cy="341.3" r="2.9"/><circle class="bd bd--in" data-bd="268" cx="252.2" cy="354.1" r="2.9"/><circle class="bd bd--out" data-bd="269" cx="267" cy="354.1" r="4.3"/><circle class="bd bd--in" data-bd="270" cx="281.8" cy="354.1" r="2.9"/><circle class="bd bd--in" data-bd="271" cx="259.6" cy="366.9" r="2.9"/><circle class="bd bd--in" data-bd="272" cx="289.2" cy="366.9" r="2.9"/><circle class="bd bd--out" data-bd="273" cx="267" cy="379.7" r="4.3"/>
+    <circle class="bd-halo" cx="133.8" cy="251.5" r="15"/>
+    <circle class="bd bd--in is-this" data-bd="189" cx="133.8" cy="251.5" r="2.9"/>
+  </svg>
+    <figcaption>
+      <p class="bindu-h">নিবন্ধনের <b data-serial>১৯০</b> নম্বর সারি</p>
+      <ul class="bindu-keys">
+          <li><span class="bd-sw bd-sw--this" aria-hidden="true"></span>এই সেবা</li>
+          <li><span class="bd-sw bd-sw--mate" aria-hidden="true"></span>একই শ্রেণির আরও ৬টি</li>
+          <li><span class="bd-sw bd-sw--rest" aria-hidden="true"></span>বাকি ২৬৭টি সেবা</li>
+      </ul>
+      <p class="bindu-note">মানচিত্রে বিন্দুর অবস্থান কোনো সেবার ঠিকানা নয়।</p>
+    </figcaption>
+  </figure>
+  </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Three facts, and the only three the design proposes. The source
+       catalogue states none of them, so the proposal is labelled where the
+       numbers are and not in a footnote — a register that invents a figure
+       has to say so beside the figure. -->
+  <section class="stages" aria-labelledby="facts-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh" data-draw>
+        <h2 id="facts-h">শুরু করার আগে</h2>
+        <p>হাতের কাছে কী রাখতে হবে, আর কতটা সময় লাগতে পারে</p>
+      </div>
+      <dl class="facts" data-reveal-stagger="140">
+        <div class="fact" data-reveal>
+          <dt>যা লাগবে</dt>
+          <dd><ul class="needs"><li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5.5 5.5L20 6.5"/></svg>জাতীয় পরিচয়পত্র বা জন্মসনদ</li><li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5.5 5.5L20 6.5"/></svg>আগের পাসপোর্ট, থাকলে</li></ul></dd>
+        </div>
+        <div class="fact" data-reveal>
+          <dt>আনুমানিক সময়</dt>
+          <dd>১৫ মিনিট<svg class="stage-dots" aria-hidden="true" viewBox="0 0 150 10"><circle class="sd" style="--i:0" cx="5" cy="5" r="3"/><circle class="sd" style="--i:1" cx="15" cy="5" r="3"/><circle class="sd" style="--i:2" cx="25" cy="5" r="3"/><circle class="sd" style="--i:3" cx="35" cy="5" r="3"/><circle class="sd" style="--i:4" cx="45" cy="5" r="3"/><circle class="sd" style="--i:5" cx="55" cy="5" r="3"/><circle class="sd" style="--i:6" cx="65" cy="5" r="3"/><circle class="sd" style="--i:7" cx="75" cy="5" r="3"/><circle class="sd" style="--i:8" cx="85" cy="5" r="3"/><circle class="sd" style="--i:9" cx="95" cy="5" r="3"/><circle class="sd" style="--i:10" cx="105" cy="5" r="3"/><circle class="sd" style="--i:11" cx="115" cy="5" r="3"/><circle class="sd" style="--i:12" cx="125" cy="5" r="3"/><circle class="sd" style="--i:13" cx="135" cy="5" r="3"/><circle class="sd" style="--i:14" cx="145" cy="5" r="3"/></svg></dd>
+        </div>
+        <div class="fact" data-reveal>
+          <dt>খরচ</dt>
+          <dd>ফি প্রযোজ্য <small>অঙ্কটি নিবন্ধনে লেখা নেই</small></dd>
+        </div>
+      </dl>
+      <p class="proposal">এই তিনটি তথ্য <b>এই নকশার প্রস্তাব</b> — বর্তমান তালিকায় এগুলো কোথাও লেখা নেই। বাকি সবকিছু নিবন্ধনের নিজের তথ্য।</p>
+    </div>
+  </section>
+
+  <!-- The route for the citizen the page cannot reach. Same promise as the
+       home page, repeated where someone who cannot finish the form online
+       is most likely to be standing. -->
+  <section class="offline" aria-labelledby="off-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh" data-draw>
+        <h2 id="off-h">অনলাইনে না পারলে</h2>
+        <p>ফরম পূরণে সাহায্য লাগলে, বা ইন্টারনেট না থাকলে — ফোনে, আর কাছের ডিজিটাল সেন্টারে।</p>
+      </div>
+      <!-- Only numbers the scraped catalogue actually carries. A hotline
+           remembered from somewhere else is exactly the kind of invented
+           fact this register exists to refuse. -->
+      <ul class="calls" data-reveal-stagger="140">
+        <li data-reveal>
+          <a href="tel:333"><span class="call-n"><span class="dg" style="--i:0">৩</span><span class="dg" style="--i:1">৩</span><span class="dg" style="--i:2">৩</span></span><span class="call-l">সরকারি তথ্য ও সেবা, যেকোনো ফোন থেকে</span></a>
+        </li>
+        <li data-reveal>
+          <a class="is-text" href="https://dip.gov.bd/">
+            <span class="call-t">কাছের পাসপোর্ট অফিস</span>
+            <span class="call-l">বিভাগীয় ও আঞ্চলিক অফিসের তালিকা অধিদপ্তরের সাইটে</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="is-text" href="https://uddokta.eksheba.gov.bd/login">
+            <span class="call-t">কাছের ডিজিটাল সেন্টার</span>
+            <span class="call-l">ইউনিয়ন, পৌরসভা ও সিটি কর্পোরেশনে — ফরম পূরণে সাহায্য</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The rest of the heading this row is filed under — the real rows, so
+       a citizen who is in the wrong place has somewhere to go that is not
+       the back button. -->
+  <section class="register" aria-labelledby="rel-h">
+    <div class="m">
+      <div class="sec-head hang hang--urdh" data-draw>
+        <h2 id="rel-h">একই শ্রেণির অন্য সেবা</h2>
+        <p>পাসপোর্ট, ভিসা ও ইমিগ্রেশন — নিবন্ধনের বাকি সারিগুলো</p>
+      </div>
+      <ul class="rel" data-reveal-stagger="60">
+        
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">ই-ভিসা লিংক (ধর্ম বিষয়ক মন্ত্রণালয়)</span>
+              <span class="rel-host">visa.mofa.gov.sa</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">এমআরপি অ্যাপলিকেশন স্টেটাস (সুরক্ষা সেবা বিভাগ)</span>
+              <span class="rel-host">passport.gov.bd</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">অনলাইন ভিসা যাচাই</span>
+              <span class="rel-host">bmet.gov.bd</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">অনলাইন ভিসা যাচাই (প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয়)</span>
+              <span class="rel-host">old.bmet.gov.bd</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">অনলাইন এমআরপি আবেদন (সুরক্ষা সেবা বিভাগ)</span>
+              <span class="rel-host">passport.gov.bd</span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="inner.html">
+              <span class="rel-name">বিদেশ ভ্রমণের তথ্যপুঞ্জ (বাংলাদেশ পরমাণু শক্তি কমিশন)</span>
+              <span class="rel-host">baecbd.org</span>
+            </a>
+          </li>
+      </ul>
+      <p class="more">
+        <a href="home.html#register">সম্পূর্ণ নিবন্ধনে ফিরুন</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="access" aria-labelledby="acc-h">
+    <div class="m">
+      <div class="access-body hang hang--urdh" data-draw>
+        <h2 id="acc-h">২৭৪টি সেবা। একটি নিবন্ধন।</h2>
+        <p>
+          প্রতিটি সারির পাশে দায়িত্বপ্রাপ্ত দপ্তর, শ্রেণি, আর ক্লিক করার আগেই গন্তব্য ঠিকানা — নিবন্ধনেই লেখা।
+          ১৭৮টি সেবা সরকারি ঠিকানায়, ১৪০টি নিরাপদ সংযোগে। বাকিগুলো কোথায় যাচ্ছে, তা লুকানো নেই।
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="m">
+    <div class="foot-grid">
+      <div>
+        <h2>নিবন্ধন</h2>
+        <ul>
+          <li><a href="home.html#register">সম্পূর্ণ সেবা তালিকা</a></li>
+          <li><a href="home.html#stages-h">জীবনের ধাপ অনুযায়ী</a></li>
+          <li><a href="home.html#cat-h">শ্রেণি অনুযায়ী</a></li>
+          <li><a href="inner.html">একটি সেবার নমুনা</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>দপ্তর</h2>
+        <ul>
+          
+        <li><a href="inner.html">অর্থ বিভাগ, অর্থ মন্ত্রালয় <span class="ix-n">২৩</span></a></li>
+        <li><a href="inner.html">কৃষি মন্ত্রণালয় <span class="ix-n">২২</span></a></li>
+        <li><a href="inner.html">শিক্ষা মন্ত্রণালয় <span class="ix-n">১৭</span></a></li>
+        <li><a href="inner.html">বিজ্ঞান ও প্রযুক্তি মন্ত্রণালয় <span class="ix-n">১৫</span></a></li>
+        <li><a href="inner.html">শিল্প মন্ত্রণালয় <span class="ix-n">১১</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>সহায়তা</h2>
+        <ul>
+          <li><a href="tel:333">৩৩৩ — তথ্য ও সেবা</a></li>
+          <li><a href="tel:999">৯৯৯ — জরুরি সেবা</a></li>
+          <li><a href="tel:109">১০৯ — নারী ও শিশু</a></li>
+          <li><a href="https://uddokta.eksheba.gov.bd/login">কাছের ডিজিটাল সেন্টার</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>এই নথি</h2>
+        <ul>
+          <li><a href="styleguide.html">নকশা পদ্ধতি</a></li>
+          <li><a href="home.html#acc-h">প্রবেশগম্যতা</a></li>
+          <li><a href="https://bangladesh.gov.bd/pages/np-services/%E0%A6%85%E0%A6%A8%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%A8%E0%A7%87-%E0%A6%AA%E0%A6%BE%E0%A6%B8%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A7%87%E0%A6%B0-%E0%A6%86%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A6%A8-44694d-69a55ba4c4774958d7c93268">বাতায়নে এই সেবার পাতা</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-end">
+      <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+      <span>নকশা প্রস্তাব — UI Design Challenge 2026</span>
+      <span>হালনাগাদ ২০.১২.২০২৬</span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
