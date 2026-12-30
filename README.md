@@ -5,6 +5,12 @@ The target site is `bangladesh.gov.bd`. **This is a competition entry, not a gov
 
 Live prototype: https://ammarbinislamfahim.github.io/bindu-bangladesh-portal/
 
+![The Bindu homepage on a computer and a phone](docs/images/home.webp)
+
+Each dot on the map stands for one of the 274 public services. The page answers one question: where does this service really take me?
+
+![One service, online passport application, with its destination address](docs/images/inner.webp)
+
 | Page | |
 |---|---|
 | [Homepage](pages/home.html) | Search, life stages, categories and all 274 services |
